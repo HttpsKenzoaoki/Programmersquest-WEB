@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programmer's Quest</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0d0f1a;
+      --surface:   #131626;
+      --border:    #1e2240;
+      --gold:      #c9a84c;
+      --gold-dim:  #7a6120;
+      --purple:    #7c5cbf;
+      --purple-dim:#2e2050;
+      --cyan:      #4ecdc4;
+      --text:      #e8e4d9;
+      --muted:     #7a7a8c;
+      --radius:    12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 5%;
+      background: rgba(13,15,26,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--gold);
+      letter-spacing: .12em;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: .85rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: .06em;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 5% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* grid background */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(124,92,191,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124,92,191,.07) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 40%, transparent 100%);
+    }
+
+    /* glow orbs */
+    #hero::after {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,92,191,.18) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: .75rem;
+      letter-spacing: .25em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '';
+      width: 40px; height: 1px;
+      background: var(--gold-dim);
+    }
+
+    h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2.4rem, 7vw, 5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: #fff;
+      position: relative;
+      margin-bottom: 8px;
+    }
+    h1 span {
+      background: linear-gradient(135deg, var(--gold) 0%, #f0d080 50%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(.85rem, 2vw, 1.1rem);
+      color: var(--muted);
+      letter-spacing: .18em;
+      margin-bottom: 28px;
+      position: relative;
+    }
+
+    .hero-desc {
+      max-width: 600px;
+      color: #a0a0b8;
+      font-size: 1.05rem;
+      margin-bottom: 48px;
+      position: relative;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 48px;
+      position: relative;
+    }
+    .badge {
+      padding: 6px 16px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: .78rem;
+      color: var(--muted);
+      letter-spacing: .08em;
+      background: var(--surface);
+    }
+    .badge.gold  { border-color: var(--gold-dim); color: var(--gold); }
+    .badge.purple { border-color: var(--purple-dim); color: #a987e8; }
+
+    .cta-group { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; position: relative; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: var(--radius);
+      font-size: .9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform .15s, box-shadow .15s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold) 0%, #a87c28 100%);
+      color: #0d0f1a;
+      box-shadow: 0 4px 24px rgba(201,168,76,.3);
+    }
+    .btn-primary:hover { box-shadow: 0 8px 32px rgba(201,168,76,.45); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--purple); color: #a987e8; }
+
+    /* scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: .7rem;
+      letter-spacing: .12em;
+      animation: bounce 2s infinite;
+    }
+    .scroll-hint svg { opacity: .5; }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ── SECTIONS COMMON ── */
+    section { padding: 96px 5%; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-family: 'Cinzel', serif;
+      font-size: .7rem;
+      letter-spacing: .3em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+    .lead {
+      font-size: 1.05rem;
+      color: #a0a0b8;
+      max-width: 680px;
+      margin-bottom: 48px;
+    }
+
+    /* divider */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+
+    /* ── PROBLEM / OBJETIVO ── */
+    #objetivo { background: var(--bg); }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .pillar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      transition: border-color .2s, transform .2s;
+    }
+    .pillar:hover { border-color: var(--purple); transform: translateY(-3px); }
+    .pillar-icon {
+      font-size: 1.8rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .pillar h3 {
+      font-family: 'Cinzel', serif;
+      font-size: .95rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .pillar p { font-size: .9rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── JUSTIFICATIVA ── */
+    #justificativa { background: var(--surface); }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      margin-bottom: 48px;
+    }
+    .stat-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+    }
+    .stat-number {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .stat-label { font-size: .82rem; color: var(--muted); letter-spacing: .05em; }
+
+    .just-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .just-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--purple);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+    }
+    .just-card h4 {
+      font-family: 'Cinzel', serif;
+      font-size: .9rem;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .just-card p { font-size: .88rem; color: var(--muted); }
+
+    /* ── COMO FUNCIONA ── */
+    #como-funciona { background: var(--bg); }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0;
+      position: relative;
+    }
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 36px;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), var(--border), transparent);
+    }
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 16px;
+      position: relative;
+    }
+    .step-num {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2px solid var(--purple);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .step h4 {
+      font-family: 'Cinzel', serif;
+      font-size: .9rem;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .step p { font-size: .85rem; color: var(--muted); }
+
+    /* ── EQUIPE ── */
+    #equipe { background: var(--surface); }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    .member-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: border-color .2s;
+    }
+    .member-card:hover { border-color: var(--gold-dim); }
+
+    .avatar {
+      width: 88px; height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple-dim), var(--gold-dim));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      margin-bottom: 20px;
+      border: 2px solid var(--border);
+    }
+    .member-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .member-role {
+      font-size: .78rem;
+      color: var(--gold);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .member-desc { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+
+    .school-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: .85rem;
+      color: var(--muted);
+    }
+    .school-badge strong { color: var(--text); }
+
+    /* ── TECH ── */
+    #tecnologias { background: var(--bg); }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 14px;
+    }
+    .tech-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 12px;
+      text-align: center;
+      font-size: .82rem;
+      color: var(--muted);
+      transition: border-color .2s, color .2s;
+    }
+    .tech-pill:hover { border-color: var(--cyan); color: var(--cyan); }
+    .tech-pill span { display: block; font-size: 1.4rem; margin-bottom: 6px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 40px 5%;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    footer p { font-size: .82rem; color: var(--muted); }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .just-grid { grid-template-columns: 1fr; }
+      .steps::before { display: none; }
+    }
+
+    /* ── ANIMATIONS ── */
+    @media (prefers-reduced-motion: no-preference) {
+      .pillar, .stat-card, .just-card, .member-card, .tech-pill {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity .5s ease, transform .5s ease, border-color .2s;
+      }
+      .pillar.visible, .stat-card.visible, .just-card.visible,
+      .member-card.visible, .tech-pill.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">⚔ Programmer's Quest</a>
+  <ul class="nav-links">
+    <li><a href="#objetivo">Objetivo</a></li>
+    <li><a href="#justificativa">Justificativa</a></li>
+    <li><a href="#como-funciona">Como Funciona</a></li>
+    <li><a href="#equipe">Equipe</a></li>
+    <li><a href="#tecnologias">Tecnologias</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-eyebrow">TCC — ETEC Bento Quirino 2026</div>
+  <h1><span>Programmer's</span><br>Quest</h1>
+  <p class="hero-sub">Aprenda a programar como se fosse um jogo</p>
+  <p class="hero-desc">
+    Uma plataforma educacional gamificada com temática de RPG, criada para ensinar
+    lógica de programação a iniciantes de forma interativa, prática e motivadora.
+  </p>
+  <div class="hero-badges">
+    <span class="badge gold">⚔ RPG Educacional</span>
+    <span class="badge purple">🎮 Gamificação</span>
+    <span class="badge">🧠 Lógica de Programação</span>
+    <span class="badge">📱 Web & Mobile</span>
+  </div>
+  <div class="cta-group">
+    <a href="#objetivo" class="btn btn-primary">Conhecer o Projeto</a>
+    <a href="#equipe" class="btn btn-secondary">Quem Somos</a>
+  </div>
+  <div class="scroll-hint">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    SCROLL
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- OBJETIVO -->
+<section id="objetivo">
+  <div class="section-inner">
+    <p class="section-label">⚡ Objetivo</p>
+    <h2>Por que criamos o<br>Programmer's Quest?</h2>
+    <p class="lead">
+      Ensinar fundamentos de programação de maneira lúdica e interativa, facilitando a
+      compreensão de conceitos como variáveis, estruturas de controle, lógica e algoritmos —
+      e reduzir a evasão em cursos de tecnologia.
+    </p>
+    <div class="pillars">
+      <div class="pillar">
+        <span class="pillar-icon">🗺</span>
+        <h3>Missões</h3>
+        <p>Cada conceito de programação vira uma quest. O aluno avança no conteúdo completando desafios progressivos.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">⚡</span>
+        <h3>XP & Níveis</h3>
+        <p>Cada exercício concluído gera experiência. O progresso é visível, tangível e motivador.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">💬</span>
+        <h3>Feedback Imediato</h3>
+        <p>O aluno sabe na hora se acertou ou errou — e por quê. Sem ficar perdido sem resposta.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">🏆</span>
+        <h3>Recompensas</h3>
+        <p>Badges, conquistas e streaks mantêm o aluno engajado e com vontade de continuar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- JUSTIFICATIVA -->
+<section id="justificativa">
+  <div class="section-inner">
+    <p class="section-label">📋 Justificativa</p>
+    <h2>O problema que<br>estamos resolvendo</h2>
+    <p class="lead">
+      Cursos de programação têm altos índices de evasão. A causa principal não é falta de
+      interesse — é a barreira do início: conteúdo abstrato, sem contexto prático e sem retorno visual de progresso.
+    </p>
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="stat-number">Alta</span>
+        <span class="stat-label">Evasão em cursos<br>de tecnologia</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">1º</span>
+        <span class="stat-label">Ano é o período<br>mais crítico</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">Baixo</span>
+        <span class="stat-label">Engajamento com<br>métodos tradicionais</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">RPG</span>
+        <span class="stat-label">Como solução<br>pedagógica</span>
+      </div>
+    </div>
+    <div class="just-grid">
+      <div class="just-card">
+        <h4>Conteúdo abstrato demais</h4>
+        <p>Lógica de programação é ensinada de forma teórica e desconectada de aplicações reais, desmotivando iniciantes.</p>
+      </div>
+      <div class="just-card">
+        <h4>Falta de progresso visível</h4>
+        <p>O aluno não sabe se está evoluindo. A ausência de feedback visual contribui diretamente para a desistência.</p>
+      </div>
+      <div class="just-card">
+        <h4>Métodos pouco interativos</h4>
+        <p>Aulas expositivas tradicionais não engajam a geração atual, acostumada com experiências digitais dinâmicas.</p>
+      </div>
+      <div class="just-card">
+        <h4>Nossa proposta</h4>
+        <p>Transformar o aprendizado em uma jornada gamificada, onde cada conceito é uma missão a ser vencida.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona">
+  <div class="section-inner">
+    <p class="section-label">🎮 Como Funciona</p>
+    <h2>A jornada do aluno<br>na plataforma</h2>
+    <p class="lead" style="margin-bottom: 64px;">Do zero ao primeiro algoritmo, em missões progressivas com feedback em tempo real.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">I</div>
+        <h4>Crie seu Personagem</h4>
+        <p>O aluno começa criando seu herói e escolhendo sua trilha de aprendizado.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">II</div>
+        <h4>Aceite a Missão</h4>
+        <p>Cada conceito — variáveis, loops, condicionais — vira uma quest desbloqueável.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">III</div>
+        <h4>Resolva o Desafio</h4>
+        <p>Escreva código, responda quizzes e complete exercícios direto na plataforma.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">IV</div>
+        <h4>Ganhe XP & Suba de Nível</h4>
+        <p>Feedback instantâneo e recompensas a cada desafio concluído.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EQUIPE -->
+<section id="equipe">
+  <div class="section-inner">
+    <p class="section-label">👥 Quem Somos</p>
+    <h2>A equipe por trás<br>do projeto</h2>
+    <p class="lead">Dois estudantes do 3º ano de Desenvolvimento de Sistemas da ETEC Bento Quirino, Campinas.</p>
+    <div class="team-grid">
+      <div class="member-card">
+        <div class="avatar">KA</div>
+        <p class="member-name">Wiliam Kenzo Aoki Da Silva</p>
+        <p class="member-role">⚙ Backend Developer</p>
+        <p class="member-desc">
+          Responsável pelo backend da plataforma com NestJS e TypeScript, integração com Firebase
+          e infraestrutura de execução de código. Também atua como estagiário de DevOps na Toolbox Tech.
+        </p>
+      </div>
+      <div class="member-card">
+        <div class="avatar">MB</div>
+        <p class="member-name">Maria Beatriz Nascimento Alves</p>
+        <p class="member-role">🎨 Frontend Developer</p>
+        <p class="member-desc">
+          Responsável pela interface gamificada da plataforma, desenvolvida com React e Next.js,
+          criando a experiência visual do RPG educacional e toda a jornada do aluno.
+        </p>
+      </div>
+    </div>
+    <div style="text-align:center">
+      <div class="school-badge">
+        🏫 <span><strong>ETEC Bento Quirino</strong> — Desenvolvimento de Sistemas · 3º Ano · Campinas, SP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TECNOLOGIAS -->
+<section id="tecnologias">
+  <div class="section-inner">
+    <p class="section-label">🛠 Tecnologias</p>
+    <h2>Stack do projeto</h2>
+    <p class="lead" style="margin-bottom: 40px;">Tecnologias modernas escolhidas para garantir escalabilidade, performance e uma ótima experiência de desenvolvimento.</p>
+    <div class="tech-grid">
+      <div class="tech-pill"><span>⚛</span>React</div>
+      <div class="tech-pill"><span>▲</span>Next.js</div>
+      <div class="tech-pill"><span>🦅</span>NestJS</div>
+      <div class="tech-pill"><span>🔷</span>TypeScript</div>
+      <div class="tech-pill"><span>🔥</span>Firebase</div>
+      <div class="tech-pill"><span>🗄</span>Firestore</div>
+      <div class="tech-pill"><span>✏</span>Monaco Editor</div>
+      <div class="tech-pill"><span>⚙</span>Piston API</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-logo">⚔ Programmer's Quest</p>
+  <p>TCC — 17ª Bentotec 2026 · ETEC Bento Quirino · Campinas, SP</p>
+  <p style="margin-top:8px">
+    Desenvolvido por
+    <a href="#">Kenzo Aoki</a> &amp;
+    <a href="#">Maria Beatriz Alves</a>
+  </p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.pillar, .stat-card, .just-card, .member-card, .tech-pill')
+    .forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
