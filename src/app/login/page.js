@@ -1,14 +1,29 @@
 'use client';
 
-import { useRouter } from "next/navigation";
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { login } from '../../lib/auth';
 import "./login.css";
 
 export default function Login() {
   const router = useRouter();
+  const [email, setEmail] = useState('');
+  const [senha, setSenha] = useState('');
+  const [erro, setErro] = useState('');
+  const [carregando, setCarregando] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    router.push('/dashboard');
+    setErro('');
+    setCarregando(true);
+    try {
+      await login(email, senha);
+      router.push('/dashboard');
+    } catch (err) {
+      setErro(err?.message || 'Falha no login. Verifique suas credenciais.');
+    } finally {
+      setCarregando(false);
+    }
   };
 
   return (
@@ -18,23 +33,40 @@ export default function Login() {
         <p>O caminho para sua jornada épica começa aqui.</p>
 
         <form onSubmit={handleSubmit}>
-          <label>Nome Completo</label>
-          <input type="text" placeholder="Seu nome heroico" />
+          <label>E-mail</label>
+          <input
+            type="email"
+            placeholder="pergaminho@magia.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
 
-          <label>E-mail Arcano</label>
-          <input type="email" placeholder="pergaminho@magia.com" />
+          <label>Senha</label>
+          <input
+            type="password"
+            placeholder="••••••••"
+            value={senha}
+            onChange={(e) => setSenha(e.target.value)}
+            required
+          />
 
-          <label>Coloque sua Senha</label>
-          <input type="password" placeholder="••••••••" />
+          {erro && <p className="erro-login">{erro}</p>}
 
-          <button type="submit">⚔️ Iniciar Aventura</button>
+          <button type="submit" disabled={carregando}>
+            {carregando ? 'Entrando...' : '⚔️ Iniciar Aventura'}
+          </button>
         </form>
 
         <div className="social">
           <p>Ou forje alianças mágicas:</p>
           <div>
-            <button>Google</button>
-            <button>GitHub</button>
+            <button type="button" disabled title="Em breve">
+              Google
+            </button>
+            <button type="button" disabled title="Em breve">
+              GitHub
+            </button>
           </div>
         </div>
 
