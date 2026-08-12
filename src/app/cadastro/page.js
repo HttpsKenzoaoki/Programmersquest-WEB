@@ -32,7 +32,7 @@ export default function Cadastro() {
         </div>
 
         <p className="login">
-          Já possui um grimório? <a href="login">Retornar à Guilda</a>
+          Já possui um grimório? <a href="/login">Retornar à Guilda</a>
         </p>
       </section>
     </main>

@@ -71,11 +71,11 @@ export default function Login() {
         </div>
 
         <p className="recuperalogin">
-          Esqueceu sua senha? <a href="login/recuperar-senha">Retornar ao Grimório</a>
+          Esqueceu sua senha? <a href="/login/recuperar-senha">Retornar ao Grimório</a>
         </p>
 
         <p className="login">
-          Não possui um grimório? <a href="cadastro">Retornar ao Cadastro</a>
+          Não possui um grimório? <a href="/cadastro">Retornar ao Cadastro</a>
         </p>
       </section>
     </main>
