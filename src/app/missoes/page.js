@@ -14,7 +14,8 @@ export default function Missoes() {
       icone: "💡", 
       status: "concluida",
       rota: "/trilhas/primeiro-codigo",
-      cor: "#FFD700"
+      cor: "#FFD700",
+      x: 400, y: 70
     },
     { 
       id: 2, 
@@ -23,7 +24,8 @@ export default function Missoes() {
       icone: "📦", 
       status: "concluida",
       rota: "/trilhas/variaveis",
-      cor: "#4CAF50"
+      cor: "#4CAF50",
+      x: 140, y: 195
     },
     { 
       id: 3, 
@@ -32,7 +34,8 @@ export default function Missoes() {
       icone: "🔄", 
       status: "atual",
       rota: "/trilhas/loops",
-      cor: "#5d3fd3"
+      cor: "#5d3fd3",
+      x: 660, y: 320
     },
     { 
       id: 4, 
@@ -41,7 +44,8 @@ export default function Missoes() {
       icone: "🔀", 
       status: "bloqueada",
       rota: "/trilhas/condicionais",
-      cor: "#666"
+      cor: "#666",
+      x: 140, y: 445
     },
     { 
       id: 5, 
@@ -50,7 +54,8 @@ export default function Missoes() {
       icone: "🧩", 
       status: "bloqueada",
       rota: "/trilhas/funcoes",
-      cor: "#666"
+      cor: "#666",
+      x: 660, y: 570
     },
     { 
       id: 6, 
@@ -60,9 +65,26 @@ export default function Missoes() {
       status: "bloqueada", 
       boss: true,
       rota: "/trilhas/desafio-final",
-      cor: "#FF4444"
+      cor: "#FF4444",
+      x: 400, y: 660
     },
   ];
+
+  const MAP_W = 800;
+  const MAP_H = 740;
+
+  const linhas = [];
+  for (let i = 0; i < fases.length - 1; i++) {
+    const a = fases[i];
+    const b = fases[i + 1];
+    const cx = (a.x + b.x) / 2;
+    const cy = (a.y + b.y) / 2 + 55;
+    linhas.push({
+      d: `M ${a.x} ${a.y} Q ${cx} ${cy} ${b.x} ${b.y}`,
+      bloqueada: b.status === "bloqueada",
+      cor: b.status === "bloqueada" ? "#444" : a.cor,
+    });
+  }
 
   const handleFaseClick = (fase) => {
     if (fase.status === "bloqueada") {
@@ -111,67 +133,30 @@ export default function Missoes() {
         <section className="mapa-container">
           <div className="mapa">
             {/* SVG para as linhas de conexão */}
-            <svg className="linhas-svg" viewBox="0 0 800 700" preserveAspectRatio="xMidYMid meet">
-              {/* Linha 1: Fase 1 -> Fase 2 */}
-              <path 
-                d="M 160 100 Q 300 80 400 160" 
-                className={`linha-caminho ${fases[1]?.status === "bloqueada" ? "bloqueada" : ""}`}
-                stroke={fases[1]?.status === "bloqueada" ? "#444" : "#FFD700"}
-                strokeWidth="4"
-                fill="none"
-                strokeLinecap="round"
-              />
-              {/* Linha 2: Fase 2 -> Fase 3 */}
-              <path 
-                d="M 460 200 Q 520 280 400 320" 
-                className={`linha-caminho ${fases[2]?.status === "bloqueada" ? "bloqueada" : ""}`}
-                stroke={fases[2]?.status === "bloqueada" ? "#444" : "#4CAF50"}
-                strokeWidth="4"
-                fill="none"
-                strokeLinecap="round"
-              />
-              {/* Linha 3: Fase 3 -> Fase 4 */}
-              <path 
-                d="M 340 370 Q 280 430 460 460" 
-                className={`linha-caminho ${fases[3]?.status === "bloqueada" ? "bloqueada" : ""}`}
-                stroke={fases[3]?.status === "bloqueada" ? "#444" : "#5d3fd3"}
-                strokeWidth="4"
-                fill="none"
-                strokeLinecap="round"
-              />
-              {/* Linha 4: Fase 4 -> Fase 5 */}
-              <path 
-                d="M 520 500 Q 580 560 400 580" 
-                className={`linha-caminho ${fases[4]?.status === "bloqueada" ? "bloqueada" : ""}`}
-                stroke={fases[4]?.status === "bloqueada" ? "#444" : "#666"}
-                strokeWidth="4"
-                fill="none"
-                strokeLinecap="round"
-              />
-              {/* Linha 5: Fase 5 -> Fase 6 */}
-              <path 
-                d="M 340 620 Q 300 660 500 640" 
-                className={`linha-caminho ${fases[5]?.status === "bloqueada" ? "bloqueada" : ""}`}
-                stroke={fases[5]?.status === "bloqueada" ? "#444" : "#666"}
-                strokeWidth="4"
-                fill="none"
-                strokeLinecap="round"
-              />
+            <svg className="linhas-svg" viewBox={`0 0 ${MAP_W} ${MAP_H}`} preserveAspectRatio="none">
+              {linhas.map((linha, i) => (
+                <path
+                  key={i}
+                  d={linha.d}
+                  className={`linha-caminho ${linha.bloqueada ? "bloqueada" : ""}`}
+                  stroke={linha.cor}
+                  strokeWidth="4"
+                  fill="none"
+                  strokeLinecap="round"
+                  vectorEffect="non-scaling-stroke"
+                />
+              ))}
             </svg>
 
             {/* Fases */}
-            {fases.map((fase, index) => (
+            {fases.map((fase) => (
               <div
                 key={fase.id}
                 className={`fase ${fase.status} ${fase.boss ? "boss" : ""}`}
                 style={{
                   position: 'absolute',
-                  left: [
-                    '12%', '42%', '18%', '52%', '22%', '50%'
-                  ][index],
-                  top: [
-                    '70px', '160px', '320px', '440px', '560px', '580px'
-                  ][index],
+                  left: `${(fase.x / MAP_W) * 100}%`,
+                  top: `${(fase.y / MAP_H) * 100}%`,
                 }}
               >
                 <div className={`fase-card ${fase.status}`}>

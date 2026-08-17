@@ -166,7 +166,7 @@
 
 .mapa {
   position: relative;
-  height: 700px;
+  aspect-ratio: 800 / 740;
   width: 100%;
   max-width: 800px;
   margin: 0 auto;
@@ -201,6 +201,7 @@
 /* Cards das fases */
 .fase {
   z-index: 2;
+  transform: translate(-50%, -50%);
   transition: all 0.3s ease;
 }
 
@@ -377,7 +378,7 @@
   }
 
   .mapa {
-    height: 600px;
+    aspect-ratio: 800 / 740;
   }
 
   .fase-card {
@@ -404,7 +405,7 @@
 
 @media (max-width: 600px) {
   .mapa {
-    height: 500px;
+    aspect-ratio: 800 / 740;
   }
 
   .fase-card {
@@ -435,9 +436,5 @@
   .status-badge {
     font-size: 9px;
     padding: 2px 8px;
-  }
-
-  .fase {
-    transform: scale(0.85);
   }
 }
