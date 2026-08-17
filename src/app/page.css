@@ -197,6 +197,8 @@ html {
   justify-content: center;
   margin-bottom: 32px;
   position: relative;
+  animation: floatGhost 4s ease-in-out infinite;
+  will-change: transform;
 }
 
 .ghost-neon-backdrop {
@@ -212,13 +214,13 @@ html {
 /* ANIMAÇÃO DE FLUTUAR (Efeito Fantasma) */
 @keyframes floatGhost {
   0% {
-    transform: translateY(0px);
+    top: 0;
   }
   50% {
-    transform: translateY(-15px); /* Deslocamento para cima */
+    top: -22px;
   }
   100% {
-    transform: translateY(0px);
+    top: 0;
   }
 }
 
@@ -231,7 +233,6 @@ html {
   height: 240px;
   width: auto;
   object-fit: contain;
-  animation: floatGhost 4s ease-in-out infinite; /* Aplicação da flutuação contínua */
   filter: drop-shadow(0 0 30px rgba(169, 33, 110, 0.25));
 }
 
@@ -1119,6 +1120,7 @@ section {
 /* ── ACESSIBILIDADE: REDUZIR MOVIMENTO ── */
 @media (prefers-reduced-motion: reduce) {
   .ghost-avatar-floating,
+  .ghost-wrapper,
   .ghost-neon-backdrop,
   .scroll-hint,
   .xp-fill {
