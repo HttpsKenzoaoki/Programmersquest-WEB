@@ -1,0 +1,269 @@
+.trilhas-hub-page {
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 30%, #1f1b46, #0a0b12 70%);
+  color: #e2e1f1;
+  padding: 32px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.trilhas-hub-container {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.trilhas-hub-header {
+  background: rgba(30, 31, 42, 0.8);
+  border: 1px solid rgba(202, 190, 255, 0.18);
+  border-radius: 18px;
+  padding: 28px;
+  margin-bottom: 32px;
+  backdrop-filter: blur(10px);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.btn-voltar-hub {
+  background: rgba(202, 190, 255, 0.08);
+  border: 1px solid rgba(202, 190, 255, 0.1);
+  color: #c9c4d7;
+  padding: 12px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.btn-voltar-hub:hover {
+  background: rgba(202, 190, 255, 0.15);
+  transform: translateX(-3px);
+}
+
+.trilhas-hub-header h1 {
+  font-size: 36px;
+  background: linear-gradient(135deg, #cabeff, #ffdb3c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 4px;
+}
+
+.trilhas-hub-header p {
+  color: #c9c4d7;
+  font-size: 16px;
+}
+
+.trilhas-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.trilha-card {
+  background: rgba(30, 31, 42, 0.78);
+  border: 1px solid var(--trilha-borda, rgba(202, 190, 255, 0.15));
+  border-radius: 20px;
+  padding: 32px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.trilha-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--trilha-cor), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.trilha-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--trilha-cor);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3), 
+              0 0 40px var(--trilha-bg);
+}
+
+.trilha-card:hover::before {
+  opacity: 1;
+}
+
+.trilha-card.bloqueada {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.trilha-icon-area {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.trilha-icon-bg {
+  width: 72px;
+  height: 72px;
+  background: var(--trilha-bg);
+  border: 2px solid var(--trilha-borda);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.trilha-card:hover .trilha-icon-bg {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px var(--trilha-bg);
+}
+
+.trilha-icon {
+  font-size: 36px;
+}
+
+.trilha-badge-novo {
+  background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+  color: #1a1a2e;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  animation: badge-pulse 2s ease-in-out infinite;
+}
+
+@keyframes badge-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.trilha-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trilha-subtitulo {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--trilha-cor);
+  font-weight: 700;
+}
+
+.trilha-titulo {
+  font-size: 28px;
+  font-weight: 800;
+  color: #e8e6f0;
+  margin: 0;
+}
+
+.trilha-descricao {
+  color: #a09bb8;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 4px 0;
+}
+
+.trilha-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.trilha-tag {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: #c9c4d7;
+}
+
+.trilha-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(202, 190, 255, 0.06);
+}
+
+.trilha-fases {
+  font-size: 14px;
+  color: #8a86a0;
+}
+
+.trilha-btn {
+  background: linear-gradient(135deg, #5d3fd3, #7c5fdf);
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(93, 63, 211, 0.3);
+}
+
+.trilha-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(93, 63, 211, 0.4);
+}
+
+.trilha-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 850px) {
+  .trilhas-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .trilhas-hub-header h1 {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .trilhas-hub-page {
+    padding: 16px;
+  }
+
+  .trilha-card {
+    padding: 24px;
+  }
+
+  .trilha-titulo {
+    font-size: 22px;
+  }
+
+  .trilha-footer {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .trilha-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
