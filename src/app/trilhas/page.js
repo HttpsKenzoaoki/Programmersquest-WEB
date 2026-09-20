@@ -1,99 +1,171 @@
 "use client";
+
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { cursosDisponiveis } from '@/data/courses';
+import TrackIntroModal from '@/components/course/TrackIntroModal';
 import './trilhas.css';
 
 export default function TrilhasHub() {
   const router = useRouter();
-
-  const trilhas = [
-    {
-      id: 'javascript',
-      titulo: 'JavaScript',
-      subtitulo: 'Trilha Interativa',
-      descricao: 'Aprenda JavaScript com execução real no navegador. Escreva código e veja o resultado instantaneamente!',
-      icone: '⚡',
-      cor: '#F7DF1E',
-      corBg: 'rgba(247, 223, 30, 0.08)',
-      corBorda: 'rgba(247, 223, 30, 0.2)',
-      tags: ['Execução Real', 'Navegador', 'Interativo'],
-      fases: 6,
-      rota: '/trilhas/js-primeiro-codigo',
-      disponivel: true,
-    },
-    {
-      id: 'c',
-      titulo: 'Linguagem C',
-      subtitulo: 'Trilha Clássica',
-      descricao: 'Aprenda os fundamentos da programação com C, a linguagem que deu origem a muitas outras.',
-      icone: '⚙️',
-      cor: '#00599C',
-      corBg: 'rgba(0, 89, 156, 0.08)',
-      corBorda: 'rgba(0, 89, 156, 0.2)',
-      tags: ['Fundamentos', 'Compilada', 'Clássica'],
-      fases: 6,
-      rota: '/trilhas/primeiro-codigo',
-      disponivel: true,
-    },
-  ];
+  const [modalCurso, setModalCurso] = useState(null);
+  const [mostrarGuiaMetodologia, setMostrarGuiaMetodologia] = useState(false);
 
   return (
     <main className="trilhas-hub-page">
       <section className="trilhas-hub-container">
+        {/* Cabeçalho do Hub */}
         <header className="trilhas-hub-header">
           <div className="header-content">
             <button className="btn-voltar-hub" onClick={() => router.push('/missoes')}>
               ← Voltar ao Mapa
             </button>
-            <div>
+            <div className="header-text-block">
               <h1>📚 Escolha Sua Trilha</h1>
-              <p>Selecione a linguagem que deseja aprender e embarque na aventura!</p>
+              <p>
+                Selecione sua linguagem de programação, assista a tutoriais, resolva desafios práticos com editor de código e suba de nível!
+              </p>
             </div>
           </div>
         </header>
 
-        <div className="trilhas-grid">
-          {trilhas.map((trilha) => (
-            <div
-              key={trilha.id}
-              className={`trilha-card ${!trilha.disponivel ? 'bloqueada' : ''}`}
-              style={{
-                '--trilha-cor': trilha.cor,
-                '--trilha-bg': trilha.corBg,
-                '--trilha-borda': trilha.corBorda,
-              }}
-              onClick={() => trilha.disponivel && router.push(trilha.rota)}
+        {/* Banner de Introdução: Como Funcionam as Trilhas */}
+        <section className="trilha-intro-banner">
+          <div className="intro-banner-content">
+            <div className="intro-banner-icon">🧭</div>
+            <div className="intro-banner-text">
+              <h2>Como funcionam as Trilhas no Programmer&apos;s Quest?</h2>
+              <p>
+                Uma metodologia gamificada inspirada nas melhores plataformas de cursos tech (Rocketseat, Alura, Coursera), com 5 pilares para o seu aprendizado definitivo.
+              </p>
+            </div>
+            <button
+              className="btn-toggle-metodologia"
+              onClick={() => setMostrarGuiaMetodologia(!mostrarGuiaMetodologia)}
             >
-              <div className="trilha-icon-area">
-                <div className="trilha-icon-bg">
-                  <span className="trilha-icon">{trilha.icone}</span>
-                </div>
-                {trilha.id === 'javascript' && (
-                  <span className="trilha-badge-novo">✨ EXECUÇÃO REAL</span>
-                )}
+              {mostrarGuiaMetodologia ? '▲ Ocultar Dinâmica' : '▼ Ver Como Vai Ser as Trilhas'}
+            </button>
+          </div>
+
+          {mostrarGuiaMetodologia && (
+            <div className="metodologia-grid animate-fade">
+              <div className="metodologia-card">
+                <span className="met-icon">📖</span>
+                <h3>1. Aulas Teóricas</h3>
+                <p>Conceitos objetivos, exemplos claros e quizzes de fixação imediatos.</p>
               </div>
 
-              <div className="trilha-info">
-                <span className="trilha-subtitulo">{trilha.subtitulo}</span>
-                <h2 className="trilha-titulo">{trilha.titulo}</h2>
-                <p className="trilha-descricao">{trilha.descricao}</p>
+              <div className="metodologia-card">
+                <span className="met-icon">📺</span>
+                <h3>2. Vídeos Tutoriais</h3>
+                <p>Player integrado com tutoriais oficiais e espaço para você anexar seus próprios vídeos.</p>
+              </div>
 
-                <div className="trilha-tags">
-                  {trilha.tags.map((tag) => (
-                    <span key={tag} className="trilha-tag">{tag}</span>
-                  ))}
-                </div>
+              <div className="metodologia-card">
+                <span className="met-icon">⚔️</span>
+                <h3>3. Desafios Monaco</h3>
+                <p>Editor idêntico ao VS Code com execução e verificação de testes em tempo real.</p>
+              </div>
 
-                <div className="trilha-footer">
-                  <span className="trilha-fases">📖 {trilha.fases} fases</span>
-                  <button className="trilha-btn" disabled={!trilha.disponivel}>
-                    {trilha.disponivel ? '⚔️ Iniciar Jornada' : '🔒 Em breve'}
-                  </button>
-                </div>
+              <div className="metodologia-card">
+                <span className="met-icon">🎯</span>
+                <h3>4. Exercícios Extras</h3>
+                <p>Múltiplos exercícios opcionais por fase para treinar sem limites e acumular XP.</p>
+              </div>
+
+              <div className="metodologia-card">
+                <span className="met-icon">👑</span>
+                <h3>5. O Boss Final</h3>
+                <p>Um grande projeto integrador ao fim de cada trilha para consagrar sua maestria.</p>
               </div>
             </div>
-          ))}
+          )}
+        </section>
+
+        {/* Grid de Cards de Trilhas */}
+        <div className="trilhas-grid">
+          {cursosDisponiveis.map((trilha) => {
+            const totalOpcionais = trilha.modulos.reduce(
+              (acc, m) => acc + (m.exerciciosOpcionais?.length || 0),
+              0
+            );
+
+            return (
+              <div
+                key={trilha.id}
+                className="trilha-card"
+                style={{
+                  '--trilha-cor': trilha.cor,
+                  '--trilha-bg': trilha.corBg,
+                  '--trilha-borda': trilha.corBorda,
+                }}
+              >
+                <div className="trilha-icon-area">
+                  <div className="trilha-icon-bg">
+                    <span className="trilha-icon">{trilha.icone}</span>
+                  </div>
+
+                  {/* Badges distintivas */}
+                  {trilha.badgeTipo === 'real' ? (
+                    <span className="trilha-badge-novo">
+                      ✨ EXECUÇÃO REAL
+                    </span>
+                  ) : (
+                    <span className="trilha-badge-beta">
+                      🧪 BETA | SEM EXECUÇÃO REAL
+                    </span>
+                  )}
+                </div>
+
+                <div className="trilha-info">
+                  <span className="trilha-subtitulo">{trilha.subtitulo}</span>
+                  <h2 className="trilha-titulo">{trilha.titulo}</h2>
+                  <p className="trilha-descricao">{trilha.descricaoCurta}</p>
+
+                  <div className="trilha-tags">
+                    <span className="trilha-tag">⏱️ {trilha.duracaoEstimada}</span>
+                    <span className="trilha-tag">⭐ {trilha.xpTotalEstimado} XP</span>
+                    <span className="trilha-tag">🎯 +{totalOpcionais} Opcionais</span>
+                    <span className="trilha-tag">📺 Vídeos Integrados</span>
+                  </div>
+
+                  {trilha.badgeTipo === 'beta' && (
+                    <div className="trilha-aviso-beta-box">
+                      ⚠️ Modo Beta: Validação estática de requisitos de código.
+                    </div>
+                  )}
+
+                  <div className="trilha-footer">
+                    <button
+                      className="trilha-btn-secundario"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setModalCurso(trilha);
+                      }}
+                    >
+                      ℹ️ Ver Apresentação
+                    </button>
+
+                    <button
+                      className="trilha-btn"
+                      onClick={() => router.push(`/trilhas/${trilha.id}`)}
+                    >
+                      ⚔️ Acessar Trilha
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
+
+      {/* Modal de Introdução da Trilha Selecionada */}
+      <TrackIntroModal
+        isOpen={!!modalCurso}
+        onClose={() => setModalCurso(null)}
+        curso={modalCurso}
+      />
     </main>
   );
 }
