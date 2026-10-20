@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import RequireAuth from "../../components/RequireAuth";
 import { listarProgresso, listarTarefas } from "../../lib/api";
 import { logout } from "../../lib/auth";
@@ -60,7 +61,7 @@ function Dashboard({ perfil }) {
   return (
     <main className="dashboard-page">
       <aside className="sidebar">
-        <h1>Programmer's Quest</h1>
+        <h1>Programmer&apos;s Quest</h1>
 
         <div className="perfil">
           <div className="avatar">🧙‍♂️</div>
@@ -79,6 +80,7 @@ function Dashboard({ perfil }) {
 
         <nav>
           <a href="/dashboard" className="active">🏠 Início</a>
+          <Link href="/trilhas">📚 Trilhas</Link>
           <a href="/missoes">🗺️ Missões</a>
           <a href="/aprendizado">📖 Aprendizado</a>
           <a href="/inventario">🎒 Inventário</a>

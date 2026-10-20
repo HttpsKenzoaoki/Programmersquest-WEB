@@ -168,7 +168,17 @@ atualizarEscala(turmaId, dto)  // PATCH /configuracoes/:turmaId (professor)
   7. "Próximo Nível" → voltar ao mapa (e o mapa já refletirá o progresso real).
 - Prioridade: **alta — é o coração do produto (codar + avaliar).**
 
-### 3.10 Páginas inexistentes
+### 3.10 Nova Trilha JavaScript (Execução no Cliente)
+- **Status atual**: Implementada 100% no frontend (6 lições, 6 desafios). A execução do código é feita no navegador usando um sandbox (Web Worker em `jsRunner.js`), sem precisar de backend como no caso do C (Piston).
+- **O que falta para integrar com o backend:**
+  1. **Salvar Progresso (XP e Nível)**: Mesmo rodando no navegador, o frontend precisará chamar a API (`POST /progresso` ou similar) quando o aluno passar nos testes locais para registrar a conclusão da tarefa, ganhar o XP (ex: +200) e atualizar o nível no banco de dados.
+  2. **Cadastro das Tarefas JS**: O backend precisa suportar o cadastro de tarefas da linguagem `javascript`. O DTO da tarefa no backend deve definir um `tipo_execucao: 'client'` (ou inferir pela linguagem) para que o frontend saiba que deve validar localmente e o backend não tente mandar para o Piston.
+  3. **Validação de Confiança (Opcional)**: Como a validação ocorre no cliente, um usuário mal-intencionado poderia forjar a chamada de conclusão para ganhar XP. O backend pode:
+     - Aceitar as chamadas do cliente (modelo "trust the client" — mais simples, bom para MVP).
+     - Ou receber o código JS enviado pelo frontend e re-validar no backend (requer um mini sandbox JS no backend, semelhante ao `jsRunner` mas no Node.js).
+  4. **Busca Dinâmica**: Hoje o código inicial e os testes estão hardcoded nos componentes React (ex: `js-variaveis-desafio.js`). A integração ideal faria o frontend baixar esses dados (`GET /tarefas/:tarefaId`), obtendo o `scaffoldCode` e os `testCases` do backend, alimentando o `jsRunner` de forma dinâmica.
+
+### 3.11 Páginas inexistentes
 - **`/inventario`**: hoje 404. Não há conceito de inventário no backend. Opções: criar página estática ligada a conquistas locais, ou descartar do menu. **Decidir.**
 - **`/ranking`**: hoje 404. **Gap de backend:** não existe endpoint de ranking. Seria preciso: (a) usar `GET /users` (professor) filtrando por turma e ordenando por `xpTotal` — mas aluno não tem permissão; (b) criar endpoint novo `GET /ranking?turmaId=` no backend (retornar nome+xp+nivel ordenados). **Decidir.**
 - **`/configuracoes`**: hoje 404. Uso **professor**: listar/editar `escalaDeNota` da turma (`GET/PATCH /configuracoes/:turmaId`), CRUD de turmas (`POST/GET/PATCH/DELETE /turmas`), CRUD de tarefas (`POST/GET/PATCH/DELETE /tarefas`) e CRUD de usuários (`POST/GET/PATCH/DELETE /users`). Uso **aluno**: ver escala de notas da própria turma e dados do perfil. Exibir somente ações permitidas por `role`.
@@ -203,6 +213,7 @@ O plano acima esbarra em lacunas da API que precisam de decisão antes de implem
 5. **Mana.** Não existe no backend. *Recomendado:* substituir por streak/XP na UI.
 6. **Cadastro com role professor.** Risco de segurança (seção 3.3). *Recomendado:* cadastro cria apenas `aluno`; professor via script.
 7. **Claims de role em token novo.** Após `register`, o claim `role` é gravado, mas o token atual do cliente pode não carregá-lo (cache de claims). *Ação:* após cadastro, `logout()` + `login()` para garantir token com claim (necessário para `@Roles` no backend).
+8. **Validação de Tarefas JavaScript (Execução no Cliente).** Diferente de C, a validação ocorre no navegador. *Decisão:* aceitar a conclusão enviada pelo cliente (menos seguro, mais fácil) ou criar um mini-sandbox de validação JS no backend (mais seguro, mais complexo). *Recomendado:* aceitar chamadas do cliente para o MVP.
 
 ---
 

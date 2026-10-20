@@ -1,0 +1,408 @@
+.trilhas-hub-page {
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 30%, #17152b, #090a10 70%);
+  color: #e2e1f1;
+  padding: 32px 24px;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.trilhas-hub-container {
+  max-width: 1080px;
+  margin: auto;
+}
+
+.trilhas-hub-header {
+  background: rgba(26, 27, 39, 0.85);
+  border: 1px solid rgba(202, 190, 255, 0.16);
+  border-radius: 20px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.btn-voltar-hub {
+  background: rgba(202, 190, 255, 0.08);
+  border: 1px solid rgba(202, 190, 255, 0.15);
+  color: #c9c4d7;
+  padding: 12px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.btn-voltar-hub:hover {
+  background: rgba(202, 190, 255, 0.18);
+  color: #fff;
+  transform: translateX(-3px);
+}
+
+.header-text-block h1 {
+  font-size: 32px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #cabeff, #ffdb3c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 6px;
+}
+
+.header-text-block p {
+  color: #b0abc4;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Banner de Introdução e Metodologia */
+.trilha-intro-banner {
+  background: linear-gradient(135deg, rgba(88, 57, 199, 0.15), rgba(22, 23, 35, 0.8));
+  border: 1px solid rgba(147, 112, 219, 0.25);
+  border-radius: 20px;
+  padding: 24px 28px;
+  margin-bottom: 28px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.intro-banner-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.intro-banner-icon {
+  font-size: 32px;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(147, 112, 219, 0.15);
+  border-radius: 14px;
+  border: 1px solid rgba(147, 112, 219, 0.3);
+  flex-shrink: 0;
+}
+
+.intro-banner-text {
+  flex: 1;
+  min-width: 260px;
+}
+
+.intro-banner-text h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 4px 0;
+}
+
+.intro-banner-text p {
+  font-size: 13px;
+  color: #c0b9d6;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.btn-toggle-metodologia {
+  background: rgba(147, 112, 219, 0.2);
+  border: 1px solid rgba(147, 112, 219, 0.4);
+  color: #e2dcff;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.btn-toggle-metodologia:hover {
+  background: rgba(147, 112, 219, 0.35);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.metodologia-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.metodologia-card {
+  background: rgba(18, 19, 29, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  padding: 16px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.metodologia-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(147, 112, 219, 0.3);
+}
+
+.met-icon {
+  font-size: 22px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.metodologia-card h3 {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 4px 0;
+}
+
+.metodologia-card p {
+  font-size: 11px;
+  color: #a09cb3;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Grid de Trilhas */
+.trilhas-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.trilha-card {
+  background: rgba(25, 26, 38, 0.85);
+  border: 1px solid var(--trilha-borda, rgba(202, 190, 255, 0.15));
+  border-radius: 22px;
+  padding: 30px;
+  transition: all 0.35s ease;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.trilha-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--trilha-cor), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.trilha-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--trilha-cor);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35), 0 0 35px var(--trilha-bg);
+}
+
+.trilha-card:hover::before {
+  opacity: 1;
+}
+
+.trilha-icon-area {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.trilha-icon-bg {
+  width: 64px;
+  height: 64px;
+  background: var(--trilha-bg);
+  border: 2px solid var(--trilha-borda);
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.trilha-card:hover .trilha-icon-bg {
+  transform: scale(1.06);
+  box-shadow: 0 0 20px var(--trilha-bg);
+}
+
+.trilha-icon {
+  font-size: 32px;
+}
+
+.trilha-badge-novo {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.3);
+}
+
+.trilha-badge-beta {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #ffffff;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.25);
+}
+
+.trilha-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trilha-subtitulo {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--trilha-cor);
+  font-weight: 700;
+}
+
+.trilha-titulo {
+  font-size: 26px;
+  font-weight: 800;
+  color: #e8e6f0;
+  margin: 0;
+}
+
+.trilha-descricao {
+  color: #9d99b2;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 4px 0;
+}
+
+.trilha-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.trilha-tag {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  color: #c9c4d7;
+}
+
+.trilha-aviso-beta-box {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  color: #fcd34d;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+.trilha-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(202, 190, 255, 0.08);
+}
+
+.trilha-btn-secundario {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #c9c4d7;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.trilha-btn-secundario:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.trilha-btn {
+  background: linear-gradient(135deg, #6366f1, #7c3aed);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+}
+
+.trilha-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
+  filter: brightness(1.1);
+}
+
+@media (max-width: 850px) {
+  .trilhas-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header-text-block h1 {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 480px) {
+  .trilhas-hub-page {
+    padding: 16px;
+  }
+
+  .trilha-card {
+    padding: 20px;
+  }
+
+  .trilha-titulo {
+    font-size: 22px;
+  }
+
+  .trilha-footer {
+    flex-direction: column;
+  }
+
+  .trilha-btn,
+  .trilha-btn-secundario {
+    width: 100%;
+    text-align: center;
+  }
+}

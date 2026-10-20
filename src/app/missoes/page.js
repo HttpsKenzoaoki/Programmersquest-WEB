@@ -2,6 +2,7 @@
 
 import "./missoes.css";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function Missoes() {
   const router = useRouter();
@@ -97,7 +98,7 @@ export default function Missoes() {
   return (
     <main className="missoes-page">
       <aside className="sidebar">
-        <h1>🧙 Programmer's Quest</h1>
+        <h1>🧙 Programmer&apos;s Quest</h1>
 
         <div className="perfil">
           <div className="avatar">🧙‍♂️</div>
@@ -109,6 +110,7 @@ export default function Missoes() {
 
         <nav>
           <a href="/dashboard">🏠 Início</a>
+          <Link href="/trilhas">📚 Trilhas</Link>
           <a href="/missoes" className="active">🗺️ Missões</a>
           <a href="/aprendizado">📖 Aprendizado</a>
           <a href="/inventario">🎒 Inventário</a>
