@@ -33,19 +33,19 @@
   margin-bottom: 28px;
 }
 
-form {
+.login-page form {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-label {
+.login-page label {
   color: #cabeff;
   font-size: 14px;
   margin-top: 8px;
 }
 
-input {
+.login-page input {
   background: #12131d;
   border: 1px solid #484554;
   border-radius: 10px;
@@ -54,12 +54,12 @@ input {
   outline: none;
 }
 
-input:focus {
+.login-page input:focus {
   border-color: #cabeff;
   box-shadow: 0 0 8px rgba(202, 190, 255, 0.4);
 }
 
-form button {
+.login-page form button {
   margin-top: 18px;
   background: #5d3fd3;
   color: white;
@@ -70,11 +70,11 @@ form button {
   cursor: pointer;
 }
 
-form button:hover {
+.login-page form button:hover {
   filter: brightness(1.1);
 }
 
-form button:disabled {
+.login-page form button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
@@ -89,24 +89,24 @@ form button:disabled {
   padding: 10px;
 }
 
-.social {
+.login-page .social {
   margin-top: 28px;
   padding-top: 22px;
   border-top: 1px solid rgba(72, 69, 84, 0.5);
   text-align: center;
 }
 
-.social p {
+.login-page .social p {
   color: #c9c4d7;
   margin-bottom: 14px;
 }
 
-.social div {
+.login-page .social div {
   display: flex;
   gap: 12px;
 }
 
-.social button {
+.login-page .social button {
   flex: 1;
   background: #1e1f2a;
   color: white;
@@ -116,22 +116,22 @@ form button:disabled {
   cursor: pointer;
 }
 
-.login {
+.login-page .login {
   margin-top: 24px;
   text-align: center;
   color: #c9c4d7;
 }
 
-.login a {
+.login-page .login a {
   color: #ffdb3c;
 }
 
-.recuperalogin {
+.login-page .recuperalogin {
   margin-top: 16px;
   text-align: center;
   color: #c9c4d7;
 }
 
-.recuperalogin a {
+.login-page .recuperalogin a {
   color: red;
 }

@@ -3,9 +3,12 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePerfil } from '../context/PerfilContext';
 import './page.css';
 
 export default function ArcanePage() {
+  const { perfil } = usePerfil();
+
   return (
     <div className="arcane-container">
 
@@ -21,14 +24,22 @@ export default function ArcanePage() {
 
           <nav className="navbar-links">
             <a href="#inicio" className="nav-link active">Início</a>
-            <a href="/guildas" className="nav-link">Guildas</a>
-            <a href="/eventos" className="nav-link">Eventos</a>
-            <a href="/contato" className="nav-link">Contato</a>
+            <Link href="/guildas" className="nav-link">Guildas</Link>
+            <Link href="/eventos" className="nav-link">Eventos</Link>
+            <Link href="/contato" className="nav-link">Contato</Link>
           </nav>
 
           <div className="navbar-actions">
-            <a href="/login" className="link-login">Login</a>
-            <a href="/cadastro" className="link-cadastro">Cadastro</a>
+            {perfil ? (
+              <Link href="/dashboard" className="link-cadastro">
+                🧙‍♂️ Meu Dashboard ({perfil.nome})
+              </Link>
+            ) : (
+              <>
+                <Link href="/login" className="link-login">Login</Link>
+                <Link href="/cadastro" className="link-cadastro">Cadastro</Link>
+              </>
+            )}
           </div>
         </div>
       </header>
@@ -69,12 +80,12 @@ export default function ArcanePage() {
         </div>
 
         <div className="hero-cta-group">
-          <a href="/login" className="btn-primary-lg">
-            <span className="btn-icon">⚡</span> Inicie Sua Jornada
-          </a>
-          <a href="#como-funciona" className="btn-secondary-lg">
+          <Link href={perfil ? "/dashboard" : "/login"} className="btn-primary-lg">
+            <span className="btn-icon">⚡</span> {perfil ? "Continuar Jornada" : "Inicie Sua Jornada"}
+          </Link>
+          <Link href="/missoes" className="btn-secondary-lg">
             Conhecer o Mapa
-          </a>
+          </Link>
         </div>
 
         <div className="scroll-hint">

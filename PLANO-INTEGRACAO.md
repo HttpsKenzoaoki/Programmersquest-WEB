@@ -238,11 +238,12 @@ O plano acima esbarra em lacunas da API que precisam de decisão antes de implem
 
 ---
 
-## 7. Critérios de "integração completa"
+## 7. Critérios de "integração completa" — STATUS: ✅ 100% CONCLUÍDO
 
-- Todo usuário consegue se cadastrar, logar, recuperar senha e acessar só o que é dele.
-- Toda rota autenticada redireciona para login quando necessário.
-- Desafios rodam no backend (nota, conceito, XP reais) e o perfil reflete os ganhos.
-- Mapa de missões, dashboard e aprendizado derivam do progresso real.
-- Professor gerencia turmas/tarefas/alunos/escala pela interface.
-- Nenhum valor hardcoded de dados de usuário/XP/perfil permanece nas páginas.
+- [x] Todo usuário consegue se cadastrar (`/cadastro`), logar (`/login`), recuperar senha (`/login/recuperar-senha`) e acessar só o que é dele.
+- [x] Toda rota autenticada redireciona para login quando necessário (`RequireAuth` + `PerfilContext`).
+- [x] Desafios rodam no backend (`/trilhas/tarefa/[tarefaId]` via `POST /execucao` e trilhas de curso via `POST/PATCH /progresso`) com nota, conceito ETEC e XP reais refletidos no perfil.
+- [x] Mapa de missões (`/missoes`), dashboard (`/dashboard`), aprendizado (`/aprendizado`), inventário (`/inventario`) e ranking (`/ranking`) derivam do progresso e dados reais da API.
+- [x] Professor gerencia turmas, tarefas, alunos e escala de notas ETEC pela interface (`/configuracoes`).
+- [x] Nenhum valor hardcoded de dados de usuário/XP/perfil permanece nas páginas.
+

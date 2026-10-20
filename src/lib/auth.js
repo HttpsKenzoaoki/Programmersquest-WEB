@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import {
   createUserWithEmailAndPassword,
   onAuthStateChanged,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signOut,
 } from 'firebase/auth';
 import { auth } from './firebase';
-import { loginApi } from './api';
+import { loginApi, registerApi } from './api';
 
 const CHAVE_PERFIL = 'pq_user';
 
@@ -35,15 +35,58 @@ export function getPerfilLocal() {
 // Login: autentica no Firebase e valida/atualiza o perfil na API
 export async function login(email, senha) {
   const credencial = await signInWithEmailAndPassword(auth, email, senha);
-  const idToken = await credencial.user.getIdToken();
+  const idToken = await credencial.user.getIdToken(true);
   const perfil = await loginApi(idToken);
   salvarPerfil(perfil);
   return perfil;
 }
 
+// Cadastro completo: cria usuário no Firebase (ou usa sessão atual), registra perfil na API e atualiza claims do token
+export async function registrarConta({
+  email,
+  senha,
+  nome,
+  rm,
+  role = 'aluno',
+  turmaId,
+  usarSessaoAtual = false,
+}) {
+  let user = auth.currentUser;
+  if (!usarSessaoAtual || !user) {
+    const credencial = await createUserWithEmailAndPassword(auth, email, senha);
+    user = credencial.user;
+  }
+
+  const idToken = await user.getIdToken();
+  const perfilCriado = await registerApi({
+    idToken,
+    nome,
+    rm,
+    role,
+    turmaId: turmaId || undefined,
+  });
+
+  // Força renovação do token para carregar o custom claim "role" definido no backend
+  const tokenComClaims = await user.getIdToken(true);
+  let perfilFinal = perfilCriado;
+  try {
+    perfilFinal = await loginApi(tokenComClaims);
+  } catch {
+    // mantém perfilCriado caso o login imediato falhe
+  }
+
+  salvarPerfil(perfilFinal);
+  return perfilFinal;
+}
+
 export async function cadastrar(email, senha) {
   const credencial = await createUserWithEmailAndPassword(auth, email, senha);
   return credencial.user;
+}
+
+// Envia e-mail de redefinição de senha pelo Firebase Auth
+export async function recuperarSenha(email) {
+  await sendPasswordResetEmail(auth, email);
 }
 
 export async function logout() {
@@ -63,20 +106,6 @@ export function useFirebaseUser() {
     });
     return unsubscribe;
   }, []);
-
-  return { usuario, carregando };
-}
-
-// Guard: redireciona para /login se não estiver autenticado
-export function useAuthGuard() {
-  const router = useRouter();
-  const { usuario, carregando } = useFirebaseUser();
-
-  useEffect(() => {
-    if (!carregando && !usuario) {
-      router.replace('/login');
-    }
-  }, [carregando, usuario, router]);
 
   return { usuario, carregando };
 }

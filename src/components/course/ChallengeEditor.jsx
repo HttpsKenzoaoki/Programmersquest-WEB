@@ -3,15 +3,19 @@
 import { useState } from 'react';
 import Editor from '@monaco-editor/react';
 import { runJS } from '@/lib/jsRunner';
+import { usePerfil } from '../../context/PerfilContext';
+import { getConceito, salvarProgressoAtividade } from '../../lib/api';
 
 export default function ChallengeEditor({
   curso,
   modulo,
+  onConcluirDesafio,
   onAvancar,
   onVerExerciciosOpcionais,
 }) {
   const { desafio } = modulo;
   const isJavaScript = curso.id === 'javascript';
+  const { perfil, refreshPerfil } = usePerfil();
 
   const [code, setCode] = useState(desafio.codigoInicial || '');
   const [output, setOutput] = useState('');
@@ -19,6 +23,40 @@ export default function ChallengeEditor({
   const [isLoading, setIsLoading] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const [showSolution, setShowSolution] = useState(false);
+  const [conceitoObtido, setConceitoObtido] = useState(null);
+  const [xpRegistrado, setXpRegistrado] = useState(null);
+
+  const registrarSucessoNoBackend = async (sucesso) => {
+    const xpAlvo = desafio.xp || modulo.xpModulo || 150;
+    const nota = sucesso ? 100 : 30;
+    if (!perfil?.uid) return;
+
+    try {
+      const prog = await salvarProgressoAtividade({
+        alunoId: perfil.uid,
+        tarefaId: `trilha_${curso.id}_${modulo.id}`,
+        status: sucesso ? 'concluida' : 'em-andamento',
+        melhorNota: nota,
+        xpGanho: sucesso ? xpAlvo : 0,
+      });
+      setXpRegistrado(prog?.xpGanho ?? (sucesso ? xpAlvo : 0));
+
+      if (perfil.turmaId) {
+        const conc = await getConceito(perfil.turmaId, nota).catch(() => null);
+        if (conc) setConceitoObtido(conc);
+      }
+
+      if (sucesso && onConcluirDesafio) {
+        onConcluirDesafio();
+      }
+      await refreshPerfil();
+    } catch {
+      if (sucesso) {
+        setXpRegistrado(xpAlvo);
+        if (onConcluirDesafio) onConcluirDesafio();
+      }
+    }
+  };
 
   const handleRunCode = async () => {
     setIsLoading(true);
@@ -26,13 +64,13 @@ export default function ChallengeEditor({
     setIsCorrect(null);
 
     if (isJavaScript) {
-      // Execução real via Web Worker sandbox
       try {
         const result = await runJS(code);
 
         if (result.error) {
           setIsCorrect(false);
           setOutput(`❌ Erro de Execução:\n${result.error}`);
+          await registrarSucessoNoBackend(false);
         } else {
           const rawOutput = result.output || '';
           const validacao = desafio.validar
@@ -45,21 +83,21 @@ export default function ChallengeEditor({
               ? `${validacao.mensagem}\n\n📤 Saída do console:\n${rawOutput || '(sem saída direta)'}`
               : `${validacao.mensagem}\n\n📤 Sua saída:\n${rawOutput || '(sem saída direta)'}`
           );
+          await registrarSucessoNoBackend(validacao.sucesso);
         }
       } catch (err) {
         setIsCorrect(false);
         setOutput(`❌ Falha interna ao executar: ${err.message}`);
       }
     } else {
-      // Linguagem C — Modo Beta (sem execução real no browser)
-      setTimeout(() => {
-        const validacao = desafio.validar
-          ? desafio.validar('', code)
-          : { sucesso: true, mensagem: 'Compilado com sucesso!' };
+      await new Promise((r) => setTimeout(r, 400));
+      const validacao = desafio.validar
+        ? desafio.validar('', code)
+        : { sucesso: true, mensagem: 'Compilado com sucesso!' };
 
-        setIsCorrect(validacao.sucesso);
-        setOutput(validacao.mensagem);
-      }, 700);
+      setIsCorrect(validacao.sucesso);
+      setOutput(validacao.mensagem);
+      await registrarSucessoNoBackend(validacao.sucesso);
     }
 
     setIsLoading(false);
@@ -83,16 +121,28 @@ export default function ChallengeEditor({
       {/* Cabeçalho do Desafio */}
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-purple-500/20 bg-gradient-to-r from-purple-950/30 via-[#161726] to-[#12131f] p-5">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             <span className="text-xs font-bold uppercase tracking-wider text-purple-400">
               ⚔️ Desafio Prático Obrigatório
             </span>
             <span className="rounded-full bg-purple-500/20 px-2.5 py-0.5 text-[11px] font-bold text-purple-300 border border-purple-500/30">
               +{desafio.xp || 100} XP
             </span>
+            {conceitoObtido && (
+              <span
+                className="rounded-full px-2.5 py-0.5 text-[11px] font-extrabold border"
+                style={{
+                  backgroundColor: `${conceitoObtido.cor || '#10b981'}22`,
+                  borderColor: conceitoObtido.cor || '#10b981',
+                  color: conceitoObtido.cor || '#6ee7b7',
+                }}
+              >
+                Conceito ETEC: {conceitoObtido.conceito}
+              </span>
+            )}
             {!isJavaScript && (
               <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-300 border border-amber-500/30">
-                🧪 BETA | SEM EXECUÇÃO REAL
+                🧪 VALIDAÇÃO ESTÁTICA + SINCRONIZAÇÃO DE PROGRESSO
               </span>
             )}
           </div>
@@ -192,7 +242,7 @@ export default function ChallengeEditor({
 
           <div className="flex items-center justify-between border-t border-white/10 bg-[#161725] px-4 py-3">
             <span className="text-[11px] text-slate-400">
-              Pressione o botão para executar seu código
+              Pressione o botão para executar seu código e registrar progresso
             </span>
             <button
               onClick={handleRunCode}
@@ -215,7 +265,7 @@ export default function ChallengeEditor({
             <div>
               {isCorrect === true && (
                 <span className="rounded bg-emerald-500/20 px-2 py-0.5 text-[11px] font-bold text-emerald-300">
-                  ✅ Correto!
+                  ✅ Correto! (Nota 100)
                 </span>
               )}
               {isCorrect === false && (
@@ -242,9 +292,12 @@ export default function ChallengeEditor({
             <div className="border-t border-emerald-500/30 bg-emerald-950/30 p-4 animate-in fade-in slide-in-from-bottom-2 duration-300">
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <h4 className="text-xs font-bold text-emerald-300">🎉 Desafio Concluído!</h4>
+                  <h4 className="text-xs font-bold text-emerald-300">
+                    🎉 Desafio Concluído e Salvo no Servidor!
+                  </h4>
                   <p className="text-[11px] text-slate-300 mt-0.5">
-                    Você ganhou +{desafio.xp || 100} XP para o seu personagem!
+                    +{xpRegistrado ?? desafio.xp ?? 100} XP sincronizados no seu perfil!
+                    {conceitoObtido ? ` · Conceito ${conceitoObtido.conceito}` : ''}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">

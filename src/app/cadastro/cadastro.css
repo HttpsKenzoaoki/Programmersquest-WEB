@@ -11,7 +11,7 @@
 
 .cadastro-card {
   width: 100%;
-  max-width: 430px;
+  max-width: 460px;
   background: rgba(40, 41, 53, 0.9);
   border: 1px solid rgba(202, 190, 255, 0.3);
   border-radius: 16px;
@@ -23,90 +23,124 @@
 .cadastro-card h1 {
   text-align: center;
   color: #cabeff;
-  font-size: 28px;
+  font-size: 26px;
   margin-bottom: 8px;
 }
 
 .cadastro-card > p {
   text-align: center;
   color: #c9c4d7;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
+  font-size: 14px;
 }
 
-form {
+.cadastro-card form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
-label {
+.cadastro-card label {
   color: #cabeff;
-  font-size: 14px;
-  margin-top: 8px;
+  font-size: 13px;
+  margin-top: 6px;
 }
 
-input {
+.cadastro-card input,
+.cadastro-card select {
   background: #12131d;
   border: 1px solid #484554;
   border-radius: 10px;
-  padding: 14px;
+  padding: 12px 14px;
   color: white;
   outline: none;
+  font-size: 14px;
 }
 
-input:focus {
+.cadastro-card input:focus,
+.cadastro-card select:focus {
   border-color: #cabeff;
   box-shadow: 0 0 8px rgba(202, 190, 255, 0.4);
 }
 
-form button {
-  margin-top: 18px;
+.cadastro-card form button {
+  margin-top: 16px;
   background: #5d3fd3;
   color: white;
   border: none;
   border-radius: 10px;
-  padding: 16px;
+  padding: 15px;
   font-weight: bold;
   cursor: pointer;
 }
 
-form button:hover {
+.cadastro-card form button:hover {
   filter: brightness(1.1);
 }
 
-.social {
-  margin-top: 28px;
-  padding-top: 22px;
+.cadastro-card form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.erro-cadastro {
+  color: #ff6b6b;
+  font-size: 13px;
+  text-align: center;
+  background: rgba(255, 107, 107, 0.1);
+  border: 1px solid rgba(255, 107, 107, 0.3);
+  border-radius: 8px;
+  padding: 10px;
+  margin-top: 6px;
+}
+
+.aviso-completar {
+  color: #fcd34d;
+  font-size: 13px;
+  text-align: center;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 12px;
+}
+
+.cadastro-page .social {
+  margin-top: 24px;
+  padding-top: 18px;
   border-top: 1px solid rgba(72, 69, 84, 0.5);
   text-align: center;
 }
 
-.social p {
+.cadastro-page .social p {
   color: #c9c4d7;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
+  font-size: 13px;
 }
 
-.social div {
+.cadastro-page .social div {
   display: flex;
   gap: 12px;
 }
 
-.social button {
+.cadastro-page .social button {
   flex: 1;
   background: #1e1f2a;
   color: white;
   border: 1px solid #484554;
   border-radius: 10px;
-  padding: 12px;
-  cursor: pointer;
+  padding: 10px;
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 
-.login {
-  margin-top: 24px;
+.cadastro-page .login {
+  margin-top: 20px;
   text-align: center;
   color: #c9c4d7;
+  font-size: 14px;
 }
 
-.login a {
+.cadastro-page .login a {
   color: #ffdb3c;
 }

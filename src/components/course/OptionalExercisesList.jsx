@@ -1,12 +1,15 @@
 "use client";
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import Editor from '@monaco-editor/react';
 import { runJS } from '@/lib/jsRunner';
+import { usePerfil } from '../../context/PerfilContext';
+import { salvarProgressoAtividade } from '../../lib/api';
 
-export default function OptionalExercisesList({ curso, modulo }) {
+export default function OptionalExercisesList({ curso, modulo, progressoBackend = [] }) {
   const exercicios = modulo.exerciciosOpcionais || [];
   const isJavaScript = curso.id === 'javascript';
+  const { perfil, refreshPerfil } = usePerfil();
 
   const [exercicioAtivoIdx, setExercicioAtivoIdx] = useState(0);
   const exercicioAtual = exercicios[exercicioAtivoIdx] || exercicios[0];
@@ -18,9 +21,8 @@ export default function OptionalExercisesList({ curso, modulo }) {
   const [showHint, setShowHint] = useState(false);
   const [showSolution, setShowSolution] = useState(false);
 
-  // Registro de quais exercícios opcionais já foram concluídos
   const storageKey = `pq_opcionais_concluidos_${curso.id}`;
-  const [concluidos, setConcluidos] = useState(() => {
+  const [concluidosLocal, setConcluidosLocal] = useState(() => {
     if (typeof window !== 'undefined') {
       try {
         return JSON.parse(localStorage.getItem(storageKey) || '{}');
@@ -30,6 +32,20 @@ export default function OptionalExercisesList({ curso, modulo }) {
     }
     return {};
   });
+
+  const concluidos = useMemo(() => {
+    const combinado = { ...concluidosLocal };
+    if (Array.isArray(progressoBackend)) {
+      const prefixo = `opcional_${curso.id}_`;
+      progressoBackend.forEach((p) => {
+        if (p.tarefaId?.startsWith(prefixo) && p.status === 'concluida') {
+          const exId = p.tarefaId.slice(prefixo.length);
+          combinado[exId] = true;
+        }
+      });
+    }
+    return combinado;
+  }, [concluidosLocal, progressoBackend, curso.id]);
 
   if (exercicios.length === 0) {
     return (
@@ -52,6 +68,28 @@ export default function OptionalExercisesList({ curso, modulo }) {
       setIsCorrect(null);
       setShowHint(false);
       setShowSolution(false);
+    }
+  };
+
+  const marcarComoConcluido = async (ex) => {
+    const novo = { ...concluidos, [ex.id]: true };
+    setConcluidosLocal(novo);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem(storageKey, JSON.stringify(novo));
+    }
+    if (perfil?.uid) {
+      try {
+        await salvarProgressoAtividade({
+          alunoId: perfil.uid,
+          tarefaId: `opcional_${curso.id}_${ex.id}`,
+          status: 'concluida',
+          melhorNota: 100,
+          xpGanho: ex.xp || 50,
+        });
+        await refreshPerfil();
+      } catch {
+        // salvo localmente
+      }
     }
   };
 
@@ -82,7 +120,7 @@ export default function OptionalExercisesList({ curso, modulo }) {
           );
 
           if (res.sucesso) {
-            marcarComoConcluido(exercicioAtual.id);
+            await marcarComoConcluido(exercicioAtual);
           }
         }
       } catch (err) {
@@ -90,29 +128,20 @@ export default function OptionalExercisesList({ curso, modulo }) {
         setOutput(`❌ Falha: ${err.message}`);
       }
     } else {
-      setTimeout(() => {
-        const res = exercicioAtual.validar
-          ? exercicioAtual.validar('', codigo)
-          : { sucesso: true, mensagem: 'Código válido!' };
+      await new Promise((r) => setTimeout(r, 400));
+      const res = exercicioAtual.validar
+        ? exercicioAtual.validar('', codigo)
+        : { sucesso: true, mensagem: 'Código válido!' };
 
-        setIsCorrect(res.sucesso);
-        setOutput(res.mensagem);
+      setIsCorrect(res.sucesso);
+      setOutput(res.mensagem);
 
-        if (res.sucesso) {
-          marcarComoConcluido(exercicioAtual.id);
-        }
-      }, 600);
+      if (res.sucesso) {
+        await marcarComoConcluido(exercicioAtual);
+      }
     }
 
     setIsLoading(false);
-  };
-
-  const marcarComoConcluido = (id) => {
-    const novo = { ...concluidos, [id]: true };
-    setConcluidos(novo);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem(storageKey, JSON.stringify(novo));
-    }
   };
 
   const totalConcluidosNoModulo = exercicios.filter((ex) => concluidos[ex.id]).length;
@@ -134,7 +163,7 @@ export default function OptionalExercisesList({ curso, modulo }) {
             Exercícios Opcionais do Módulo {modulo.numero}
           </h2>
           <p className="text-xs text-slate-300 mt-1">
-            Treine sua lógica sem pressa. Esses exercícios garantem XP extra e fixam a matéria!
+            Treine sua lógica sem pressa. Esses exercícios garantem XP extra no seu perfil e fixam a matéria!
           </p>
         </div>
 
@@ -315,7 +344,7 @@ export default function OptionalExercisesList({ curso, modulo }) {
               {isCorrect === true && (
                 <div className="border-t border-emerald-500/30 bg-emerald-950/30 p-3.5">
                   <div className="flex items-center justify-between text-xs text-emerald-300">
-                    <span>🎉 Exercício Opcional Concluído! (+{exercicioAtual.xp} XP)</span>
+                    <span>🎉 Exercício Concluído! (+{exercicioAtual.xp || 50} XP no perfil)</span>
                     {exercicioAtivoIdx < exercicios.length - 1 && (
                       <button
                         onClick={() => handleMudarExercicio(exercicioAtivoIdx + 1)}

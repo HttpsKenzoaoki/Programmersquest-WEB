@@ -6,12 +6,13 @@
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
-.trilhas-hub-container {
+.trilhas-hub-page .trilhas-hub-container {
   max-width: 1080px;
-  margin: auto;
+  margin: 0 auto;
+  padding: 0;
 }
 
-.trilhas-hub-header {
+.trilhas-hub-page .trilhas-hub-header {
   background: rgba(26, 27, 39, 0.85);
   border: 1px solid rgba(202, 190, 255, 0.16);
   border-radius: 20px;
@@ -21,13 +22,13 @@
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
-.header-content {
+.trilhas-hub-page .header-content {
   display: flex;
   align-items: center;
   gap: 24px;
 }
 
-.btn-voltar-hub {
+.trilhas-hub-page .btn-voltar-hub {
   background: rgba(202, 190, 255, 0.08);
   border: 1px solid rgba(202, 190, 255, 0.15);
   color: #c9c4d7;
@@ -40,13 +41,17 @@
   white-space: nowrap;
 }
 
-.btn-voltar-hub:hover {
+.trilhas-hub-page .btn-voltar-hub:hover {
   background: rgba(202, 190, 255, 0.18);
   color: #fff;
   transform: translateX(-3px);
 }
 
-.header-text-block h1 {
+.trilhas-hub-page .header-text-block {
+  flex: 1;
+}
+
+.trilhas-hub-page .header-text-block h1 {
   font-size: 32px;
   font-weight: 800;
   background: linear-gradient(135deg, #cabeff, #ffdb3c);
@@ -55,15 +60,47 @@
   margin-bottom: 6px;
 }
 
-.header-text-block p {
+.trilhas-hub-page .header-text-block p {
   color: #b0abc4;
   font-size: 14px;
   line-height: 1.5;
   margin: 0;
 }
 
+.trilhas-hub-page .heroi-badge-hub {
+  background: rgba(20, 21, 35, 0.9);
+  border: 1px solid rgba(202, 190, 255, 0.2);
+  border-radius: 16px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.trilhas-hub-page .heroi-badge-avatar {
+  font-size: 26px;
+}
+
+.trilhas-hub-page .heroi-badge-nome {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.trilhas-hub-page .heroi-badge-nome span {
+  color: #cabeff;
+}
+
+.trilhas-hub-page .heroi-badge-xp {
+  font-size: 12px;
+  color: #ffdb3c;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
 /* Banner de Introdução e Metodologia */
-.trilha-intro-banner {
+.trilhas-hub-page .trilha-intro-banner {
   background: linear-gradient(135deg, rgba(88, 57, 199, 0.15), rgba(22, 23, 35, 0.8));
   border: 1px solid rgba(147, 112, 219, 0.25);
   border-radius: 20px;
@@ -72,14 +109,14 @@
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
 }
 
-.intro-banner-content {
+.trilhas-hub-page .intro-banner-content {
   display: flex;
   align-items: center;
   gap: 20px;
   flex-wrap: wrap;
 }
 
-.intro-banner-icon {
+.trilhas-hub-page .intro-banner-icon {
   font-size: 32px;
   width: 52px;
   height: 52px;
@@ -92,26 +129,26 @@
   flex-shrink: 0;
 }
 
-.intro-banner-text {
+.trilhas-hub-page .intro-banner-text {
   flex: 1;
   min-width: 260px;
 }
 
-.intro-banner-text h2 {
+.trilhas-hub-page .intro-banner-text h2 {
   font-size: 18px;
   font-weight: 700;
   color: #ffffff;
   margin: 0 0 4px 0;
 }
 
-.intro-banner-text p {
+.trilhas-hub-page .intro-banner-text p {
   font-size: 13px;
   color: #c0b9d6;
   margin: 0;
   line-height: 1.4;
 }
 
-.btn-toggle-metodologia {
+.trilhas-hub-page .btn-toggle-metodologia {
   background: rgba(147, 112, 219, 0.2);
   border: 1px solid rgba(147, 112, 219, 0.4);
   color: #e2dcff;
@@ -124,13 +161,13 @@
   white-space: nowrap;
 }
 
-.btn-toggle-metodologia:hover {
+.trilhas-hub-page .btn-toggle-metodologia:hover {
   background: rgba(147, 112, 219, 0.35);
   color: #fff;
   transform: translateY(-2px);
 }
 
-.metodologia-grid {
+.trilhas-hub-page .metodologia-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 14px;
@@ -139,7 +176,7 @@
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.metodologia-card {
+.trilhas-hub-page .metodologia-card {
   background: rgba(18, 19, 29, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 14px;
@@ -147,25 +184,25 @@
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.metodologia-card:hover {
+.trilhas-hub-page .metodologia-card:hover {
   transform: translateY(-3px);
   border-color: rgba(147, 112, 219, 0.3);
 }
 
-.met-icon {
+.trilhas-hub-page .met-icon {
   font-size: 22px;
   display: block;
   margin-bottom: 8px;
 }
 
-.metodologia-card h3 {
+.trilhas-hub-page .metodologia-card h3 {
   font-size: 13px;
   font-weight: 700;
   color: #fff;
   margin: 0 0 4px 0;
 }
 
-.metodologia-card p {
+.trilhas-hub-page .metodologia-card p {
   font-size: 11px;
   color: #a09cb3;
   margin: 0;
@@ -173,13 +210,13 @@
 }
 
 /* Grid de Trilhas */
-.trilhas-grid {
+.trilhas-hub-page .trilhas-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
 }
 
-.trilha-card {
+.trilhas-hub-page .trilha-card {
   background: rgba(25, 26, 38, 0.85);
   border: 1px solid var(--trilha-borda, rgba(202, 190, 255, 0.15));
   border-radius: 22px;
@@ -193,7 +230,7 @@
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
-.trilha-card::before {
+.trilhas-hub-page .trilha-card::before {
   content: '';
   position: absolute;
   top: 0;
@@ -205,23 +242,23 @@
   transition: opacity 0.3s ease;
 }
 
-.trilha-card:hover {
+.trilhas-hub-page .trilha-card:hover {
   transform: translateY(-5px);
   border-color: var(--trilha-cor);
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35), 0 0 35px var(--trilha-bg);
 }
 
-.trilha-card:hover::before {
+.trilhas-hub-page .trilha-card:hover::before {
   opacity: 1;
 }
 
-.trilha-icon-area {
+.trilhas-hub-page .trilha-icon-area {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.trilha-icon-bg {
+.trilhas-hub-page .trilha-icon-bg {
   width: 64px;
   height: 64px;
   background: var(--trilha-bg);
@@ -233,16 +270,16 @@
   transition: all 0.3s ease;
 }
 
-.trilha-card:hover .trilha-icon-bg {
+.trilhas-hub-page .trilha-card:hover .trilha-icon-bg {
   transform: scale(1.06);
   box-shadow: 0 0 20px var(--trilha-bg);
 }
 
-.trilha-icon {
+.trilhas-hub-page .trilha-icon {
   font-size: 32px;
 }
 
-.trilha-badge-novo {
+.trilhas-hub-page .trilha-badge-novo {
   background: linear-gradient(135deg, #10b981, #059669);
   color: #ffffff;
   padding: 6px 14px;
@@ -255,7 +292,7 @@
   box-shadow: 0 0 14px rgba(16, 185, 129, 0.3);
 }
 
-.trilha-badge-beta {
+.trilhas-hub-page .trilha-badge-beta {
   background: linear-gradient(135deg, #f59e0b, #d97706);
   color: #ffffff;
   padding: 6px 14px;
@@ -268,13 +305,13 @@
   box-shadow: 0 0 14px rgba(245, 158, 11, 0.25);
 }
 
-.trilha-info {
+.trilhas-hub-page .trilha-info {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.trilha-subtitulo {
+.trilhas-hub-page .trilha-subtitulo {
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 1.5px;
@@ -282,28 +319,28 @@
   font-weight: 700;
 }
 
-.trilha-titulo {
+.trilhas-hub-page .trilha-titulo {
   font-size: 26px;
   font-weight: 800;
   color: #e8e6f0;
   margin: 0;
 }
 
-.trilha-descricao {
+.trilhas-hub-page .trilha-descricao {
   color: #9d99b2;
   font-size: 13px;
   line-height: 1.5;
   margin: 4px 0;
 }
 
-.trilha-tags {
+.trilhas-hub-page .trilha-tags {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
   margin-top: 4px;
 }
 
-.trilha-tag {
+.trilhas-hub-page .trilha-tag {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
   padding: 4px 10px;
@@ -312,7 +349,7 @@
   color: #c9c4d7;
 }
 
-.trilha-aviso-beta-box {
+.trilhas-hub-page .trilha-aviso-beta-box {
   background: rgba(245, 158, 11, 0.1);
   border: 1px solid rgba(245, 158, 11, 0.25);
   color: #fcd34d;
@@ -322,7 +359,7 @@
   margin-top: 6px;
 }
 
-.trilha-footer {
+.trilhas-hub-page .trilha-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -332,7 +369,7 @@
   border-top: 1px solid rgba(202, 190, 255, 0.08);
 }
 
-.trilha-btn-secundario {
+.trilhas-hub-page .trilha-btn-secundario {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: #c9c4d7;
@@ -344,12 +381,12 @@
   transition: all 0.25s ease;
 }
 
-.trilha-btn-secundario:hover {
+.trilhas-hub-page .trilha-btn-secundario:hover {
   background: rgba(255, 255, 255, 0.12);
   color: #ffffff;
 }
 
-.trilha-btn {
+.trilhas-hub-page .trilha-btn {
   background: linear-gradient(135deg, #6366f1, #7c3aed);
   color: white;
   border: none;
@@ -362,23 +399,23 @@
   box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
 }
 
-.trilha-btn:hover {
+.trilhas-hub-page .trilha-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
   filter: brightness(1.1);
 }
 
 @media (max-width: 850px) {
-  .trilhas-grid {
+  .trilhas-hub-page .trilhas-grid {
     grid-template-columns: 1fr;
   }
 
-  .header-content {
+  .trilhas-hub-page .header-content {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  .header-text-block h1 {
+  .trilhas-hub-page .header-text-block h1 {
     font-size: 26px;
   }
 }
@@ -388,20 +425,20 @@
     padding: 16px;
   }
 
-  .trilha-card {
+  .trilhas-hub-page .trilha-card {
     padding: 20px;
   }
 
-  .trilha-titulo {
+  .trilhas-hub-page .trilha-titulo {
     font-size: 22px;
   }
 
-  .trilha-footer {
+  .trilhas-hub-page .trilha-footer {
     flex-direction: column;
   }
 
-  .trilha-btn,
-  .trilha-btn-secundario {
+  .trilhas-hub-page .trilha-btn,
+  .trilhas-hub-page .trilha-btn-secundario {
     width: 100%;
     text-align: center;
   }

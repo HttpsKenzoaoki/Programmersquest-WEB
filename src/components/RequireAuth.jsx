@@ -1,41 +1,51 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { onAuthStateChanged } from 'firebase/auth';
-import { auth } from '../lib/firebase';
-import { me } from '../lib/api';
+import { usePerfil } from '../context/PerfilContext';
 
 export default function RequireAuth({ children }) {
   const router = useRouter();
-  const [perfil, setPerfil] = useState(null);
-  const [carregando, setCarregando] = useState(true);
+  const { usuario, perfil, carregando, refreshPerfil, sair } = usePerfil();
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      if (!user) {
-        router.replace('/login');
-        return;
-      }
-      try {
-        const p = await me();
-        setPerfil(p);
-      } catch {
-        router.replace('/login');
-        return;
-      }
-      setCarregando(false);
-    });
-    return unsubscribe;
-  }, [router]);
+    if (carregando) return;
+    if (!usuario) {
+      router.replace('/login');
+      return;
+    }
+    if (!perfil) {
+      refreshPerfil().then((p) => {
+        if (!p) {
+          const email = usuario.email ? `?email=${encodeURIComponent(usuario.email)}&completar=1` : '';
+          router.replace(`/cadastro${email}`);
+        }
+      });
+    }
+  }, [carregando, usuario, perfil, refreshPerfil, router]);
 
-  if (carregando) {
+  if (carregando || !perfil) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0c0d18', color: '#cabeff' }}>
-        Carregando...
+      <div
+        style={{
+          minHeight: '100vh',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '12px',
+          alignItems: 'center',
+          justifyContent: 'center',
+          background: '#0c0d18',
+          color: '#cabeff',
+          fontFamily: 'sans-serif',
+        }}
+      >
+        <span style={{ fontSize: '2.5rem' }}>🧙‍♂️</span>
+        <span>Consultando o Grimório...</span>
       </div>
     );
   }
 
-  return children(perfil);
+  return typeof children === 'function'
+    ? children(perfil, { refreshPerfil, sair })
+    : children;
 }

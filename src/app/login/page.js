@@ -1,26 +1,43 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { login } from '../../lib/auth';
-import "./login.css";
+import { formatarErroApi } from '../../lib/api';
+import { usePerfil } from '../../context/PerfilContext';
+import './login.css';
 
 export default function Login() {
   const router = useRouter();
+  const { perfil, carregando: carregandoSessao, atualizarPerfilLocal } = usePerfil();
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
   const [erro, setErro] = useState('');
   const [carregando, setCarregando] = useState(false);
+
+  useEffect(() => {
+    if (!carregandoSessao && perfil) {
+      router.replace('/dashboard');
+    }
+  }, [carregandoSessao, perfil, router]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setErro('');
     setCarregando(true);
     try {
-      await login(email, senha);
+      const p = await login(email, senha);
+      atualizarPerfilLocal(p);
       router.push('/dashboard');
     } catch (err) {
-      setErro(err?.message || 'Falha no login. Verifique suas credenciais.');
+      if (err?.status === 404) {
+        router.push(
+          `/cadastro?email=${encodeURIComponent(email)}&completar=1`,
+        );
+        return;
+      }
+      setErro(formatarErroApi(err));
     } finally {
       setCarregando(false);
     }
@@ -71,11 +88,13 @@ export default function Login() {
         </div>
 
         <p className="recuperalogin">
-          Esqueceu sua senha? <a href="/login/recuperar-senha">Retornar ao Grimório</a>
+          Esqueceu sua senha?{' '}
+          <Link href="/login/recuperar-senha">Retornar ao Grimório</Link>
         </p>
 
         <p className="login">
-          Não possui um grimório? <a href="/cadastro">Retornar ao Cadastro</a>
+          Não possui um grimório?{' '}
+          <Link href="/cadastro">Criar Identidade de Herói</Link>
         </p>
       </section>
     </main>

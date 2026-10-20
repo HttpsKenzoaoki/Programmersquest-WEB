@@ -6,36 +6,39 @@
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.sidebar {
+.missoes-page .sidebar {
   width: 260px;
   background: rgba(20, 21, 35, 0.95);
   border-right: 1px solid rgba(202, 190, 255, 0.1);
   padding: 28px 20px;
   position: fixed;
   height: 100vh;
+  overflow-y: auto;
   backdrop-filter: blur(20px);
   z-index: 100;
+  display: flex;
+  flex-direction: column;
 }
 
-.sidebar h1 {
+.missoes-page .sidebar h1 {
   color: #cabeff;
-  font-size: 24px;
-  margin-bottom: 28px;
+  font-size: 23px;
+  margin-bottom: 24px;
   font-weight: 700;
 }
 
-.perfil {
+.missoes-page .perfil {
   display: flex;
   gap: 14px;
   align-items: center;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
   padding: 16px;
   background: rgba(255, 255, 255, 0.03);
   border-radius: 16px;
   border: 1px solid rgba(202, 190, 255, 0.06);
 }
 
-.avatar {
+.missoes-page .avatar {
   width: 55px;
   height: 55px;
   background: linear-gradient(135deg, #6d4fd3, #3a1f8a);
@@ -45,26 +48,32 @@
   align-items: center;
   justify-content: center;
   font-size: 28px;
+  flex-shrink: 0;
   box-shadow: 0 0 30px rgba(255, 219, 60, 0.15);
 }
 
-.perfil h2 {
+.missoes-page .perfil h2 {
   font-size: 18px;
+  font-weight: 700;
   color: #cabeff;
+  margin: 0 0 2px 0;
 }
 
-.perfil p {
+.missoes-page .perfil p {
   color: #ffb0d0;
-  font-size: 14px;
+  font-size: 13px;
+  margin: 0;
 }
 
-.sidebar nav {
+.missoes-page .sidebar nav {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  flex: 1;
 }
 
-.sidebar nav a {
+.missoes-page .sidebar nav a,
+.missoes-page .sidebar nav .nav-sair {
   color: #a09bb8;
   padding: 12px 16px;
   border-radius: 12px;
@@ -74,27 +83,45 @@
   align-items: center;
   gap: 12px;
   font-size: 15px;
+  background: transparent;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
 }
 
-.sidebar nav a:hover {
+.missoes-page .sidebar nav a:hover,
+.missoes-page .sidebar nav .nav-sair:hover {
   background: rgba(93, 63, 211, 0.2);
   color: white;
   transform: translateX(4px);
 }
 
-.sidebar nav .active {
+.missoes-page .sidebar nav .active {
   background: linear-gradient(135deg, #5d3fd3, #7c5fdf);
   color: white;
+  font-weight: 600;
   box-shadow: 0 4px 20px rgba(93, 63, 211, 0.3);
 }
 
-.content {
-  margin-left: 260px;
-  padding: 32px 40px;
-  width: 100%;
+.missoes-page .sidebar nav .nav-sair {
+  margin-top: auto;
+  color: #fda4af;
 }
 
-.map-header {
+.missoes-page .sidebar nav .nav-sair:hover {
+  background: rgba(244, 63, 94, 0.18);
+  color: #ffe4e6;
+}
+
+.missoes-page .content {
+  margin-left: 260px;
+  padding: 32px 40px;
+  width: calc(100% - 260px);
+}
+
+.missoes-page .map-header {
   background: rgba(20, 21, 35, 0.7);
   border: 1px solid rgba(202, 190, 255, 0.08);
   border-radius: 24px;
@@ -103,31 +130,74 @@
   backdrop-filter: blur(10px);
 }
 
-.map-header h1 {
+.missoes-page .map-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.missoes-page .map-header h1 {
   font-size: 38px;
+  font-weight: 800;
   margin-bottom: 8px;
   background: linear-gradient(135deg, #cabeff, #ffdb3c);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.map-header p {
+.missoes-page .map-header p {
   color: #a09bb8;
   font-size: 16px;
+  margin: 0;
 }
 
-.progress-area {
+.missoes-page .trilha-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: rgba(10, 11, 18, 0.55);
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid rgba(202, 190, 255, 0.12);
+}
+
+.missoes-page .trilha-tab {
+  background: transparent;
+  color: #a09bb8;
+  border: none;
+  border-radius: 10px;
+  padding: 9px 16px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.missoes-page .trilha-tab:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.missoes-page .trilha-tab.ativa {
+  background: linear-gradient(135deg, #5d3fd3, #7c5fdf);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(93, 63, 211, 0.35);
+}
+
+.missoes-page .progress-area {
   margin-top: 20px;
   max-width: 500px;
 }
 
-.progress-area span {
+.missoes-page .progress-area span {
   color: #ffdb3c;
   font-size: 14px;
   font-weight: bold;
 }
 
-.progress-bar {
+.missoes-page .progress-bar {
   height: 8px;
   background: rgba(51, 52, 64, 0.6);
   border-radius: 999px;
@@ -135,7 +205,7 @@
   overflow: hidden;
 }
 
-.progress-bar div {
+.missoes-page .progress-bar div {
   width: 38%;
   height: 100%;
   background: linear-gradient(90deg, #5d3fd3, #ffdb3c);
@@ -143,18 +213,41 @@
   transition: width 1s ease;
 }
 
+.missoes-page .aviso-fase-banner {
+  margin-top: 16px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #fcd34d;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.missoes-page .aviso-fase-banner button {
+  background: transparent;
+  border: none;
+  color: #fcd34d;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+}
+
 /* Container do mapa */
-.mapa-container {
+.missoes-page .mapa-container {
   background: rgba(12, 13, 24, 0.4);
   border: 1px solid rgba(202, 190, 255, 0.06);
   border-radius: 24px;
-  padding: 20px;
+  padding: 48px 36px;
   backdrop-filter: blur(5px);
   position: relative;
   overflow: hidden;
 }
 
-.mapa-container::before {
+.missoes-page .mapa-container::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -164,16 +257,16 @@
   pointer-events: none;
 }
 
-.mapa {
+.missoes-page .mapa {
   position: relative;
-  aspect-ratio: 800 / 740;
+  aspect-ratio: 800 / 860;
   width: 100%;
   max-width: 800px;
   margin: 0 auto;
 }
 
 /* SVG das linhas */
-.linhas-svg {
+.missoes-page .linhas-svg {
   position: absolute;
   top: 0;
   left: 0;
@@ -182,12 +275,12 @@
   z-index: 1;
 }
 
-.linha-caminho {
+.missoes-page .linha-caminho {
   stroke-dasharray: 8 8;
   animation: flow-line 1s linear infinite;
 }
 
-.linha-caminho.bloqueada {
+.missoes-page .linha-caminho.bloqueada {
   stroke-dasharray: 4 8;
   opacity: 0.3;
 }
@@ -199,44 +292,44 @@
 }
 
 /* Cards das fases */
-.fase {
+.missoes-page .fase {
   z-index: 2;
   transform: translate(-50%, -50%);
   transition: all 0.3s ease;
 }
 
-.fase-card {
-  background: rgba(30, 31, 42, 0.8);
+.missoes-page .fase-card {
+  background: rgba(30, 31, 42, 0.85);
   border-radius: 20px;
   padding: 16px 20px;
   text-align: center;
-  min-width: 140px;
+  width: 175px;
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(202, 190, 255, 0.06);
+  border: 1px solid rgba(202, 190, 255, 0.08);
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.fase-card:hover:not(.bloqueada) {
+.missoes-page .fase-card:hover:not(.bloqueada) {
   transform: translateY(-8px);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-  border-color: rgba(202, 190, 255, 0.2);
+  border-color: rgba(202, 190, 255, 0.25);
 }
 
-.fase-card.bloqueada {
+.missoes-page .fase-card.bloqueada {
   opacity: 0.5;
   filter: grayscale(0.5);
 }
 
-.fase-card.bloqueada:hover {
+.missoes-page .fase-card.bloqueada:hover {
   transform: none;
 }
 
-.fase-icon-wrapper {
+.missoes-page .fase-icon-wrapper {
   position: relative;
   display: inline-block;
 }
 
-.fase-icon {
+.missoes-page .fase-icon {
   width: 70px;
   height: 70px;
   border-radius: 50%;
@@ -249,16 +342,16 @@
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
 }
 
-.fase-icon-wrapper:not(.bloqueada) .fase-icon {
+.missoes-page .fase-icon-wrapper:not(.bloqueada) .fase-icon {
   cursor: pointer;
 }
 
-.fase-icon-wrapper:not(.bloqueada) .fase-icon:hover {
+.missoes-page .fase-icon-wrapper:not(.bloqueada) .fase-icon:hover {
   transform: scale(1.1);
 }
 
 /* Pulse ring da fase atual */
-.pulse-ring {
+.missoes-page .pulse-ring {
   position: absolute;
   top: -8px;
   left: -8px;
@@ -280,20 +373,20 @@
   }
 }
 
-.fase-info h3 {
+.missoes-page .fase-info h3 {
   font-size: 15px;
   color: #e2e1f1;
   margin: 12px 0 4px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
-.fase-info p {
+.missoes-page .fase-info p {
   font-size: 12px;
   color: #8a86a0;
   margin: 0 0 8px;
 }
 
-.status-badge {
+.missoes-page .status-badge {
   display: inline-block;
   padding: 3px 12px;
   border-radius: 999px;
@@ -303,38 +396,38 @@
   color: #8a86a0;
 }
 
-.status-badge.concluida {
+.missoes-page .status-badge.concluida {
   background: rgba(255, 219, 60, 0.15);
   color: #ffdb3c;
 }
 
-.status-badge.atual {
+.missoes-page .status-badge.atual {
   background: rgba(93, 63, 211, 0.25);
   color: #cabeff;
   animation: pulse-text 2s infinite;
 }
 
-.status-badge.bloqueada {
+.missoes-page .status-badge.bloqueada {
   background: rgba(100, 100, 120, 0.15);
   color: #6a6a7a;
 }
 
 /* Fase Boss */
-.fase.boss .fase-icon {
-  width: 90px;
-  height: 90px;
-  font-size: 40px;
+.missoes-page .fase.boss .fase-icon {
+  width: 86px;
+  height: 86px;
+  font-size: 38px;
   border-radius: 20px;
   background: linear-gradient(135deg, #ff4444, #cc0000) !important;
   box-shadow: 0 0 40px rgba(255, 50, 50, 0.3);
 }
 
-.fase.boss .fase-card {
-  border-color: rgba(255, 50, 50, 0.15);
-  background: rgba(255, 50, 50, 0.05);
+.missoes-page .fase.boss .fase-card {
+  border-color: rgba(255, 50, 50, 0.2);
+  background: rgba(35, 20, 30, 0.88);
 }
 
-.fase.boss .status-badge {
+.missoes-page .fase.boss .status-badge {
   background: rgba(255, 50, 50, 0.15);
   color: #ff6666;
 }
@@ -351,89 +444,100 @@
 
 /* Responsivo */
 @media (max-width: 900px) {
-  .sidebar {
+  .missoes-page {
+    flex-direction: column;
+  }
+
+  .missoes-page .sidebar {
     position: relative;
     width: 100%;
     height: auto;
     padding: 16px 20px;
   }
 
-  .sidebar nav {
+  .missoes-page .sidebar nav {
     flex-direction: row;
     flex-wrap: wrap;
   }
 
-  .sidebar nav a {
+  .missoes-page .sidebar nav a,
+  .missoes-page .sidebar nav .nav-sair {
+    width: auto;
     padding: 8px 14px;
     font-size: 13px;
   }
 
-  .content {
+  .missoes-page .content {
     margin-left: 0;
+    width: 100%;
     padding: 16px;
   }
 
-  .map-header h1 {
+  .missoes-page .map-header h1 {
     font-size: 28px;
   }
 
-  .mapa {
-    aspect-ratio: 800 / 740;
+  .missoes-page .mapa {
+    aspect-ratio: 800 / 860;
   }
 
-  .fase-card {
-    min-width: 100px;
+  .missoes-page .fase-card {
+    width: 140px;
     padding: 12px 14px;
   }
 
-  .fase-icon {
+  .missoes-page .fase-icon {
     width: 55px;
     height: 55px;
     font-size: 24px;
   }
 
-  .fase.boss .fase-icon {
+  .missoes-page .fase.boss .fase-icon {
     width: 70px;
     height: 70px;
     font-size: 30px;
   }
 
-  .linhas-svg {
+  .missoes-page .linhas-svg {
     display: none;
   }
 }
 
 @media (max-width: 600px) {
-  .mapa {
-    aspect-ratio: 800 / 740;
+  .missoes-page .mapa-container {
+    padding: 32px 16px;
   }
 
-  .fase-card {
-    min-width: 80px;
+  .missoes-page .mapa {
+    aspect-ratio: 800 / 920;
+  }
+
+  .missoes-page .fase-card {
+    width: 115px;
     padding: 8px 10px;
   }
 
-  .fase-icon {
+  .missoes-page .fase-icon {
     width: 45px;
     height: 45px;
     font-size: 20px;
   }
 
-  .fase.boss .fase-icon {
+  .missoes-page .fase.boss .fase-icon {
     width: 55px;
     height: 55px;
     font-size: 24px;
   }
 
-  .fase-info h3 {
+  .missoes-page .fase-info h3 {
     font-size: 12px;
   }
 
-  .fase-info p {
+  .missoes-page .fase-info p {
     font-size: 10px;
   }
 
-  .status-badge {
+  .missoes-page .status-badge {
     font-size: 9px;
     padding: 2px 8px;
   }

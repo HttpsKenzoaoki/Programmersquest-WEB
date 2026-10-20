@@ -4,9 +4,10 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { cursosDisponiveis } from '@/data/courses';
 import TrackIntroModal from '@/components/course/TrackIntroModal';
+import RequireAuth from '@/components/RequireAuth';
 import './trilhas.css';
 
-export default function TrilhasHub() {
+function TrilhasHubContent({ perfil }) {
   const router = useRouter();
   const [modalCurso, setModalCurso] = useState(null);
   const [mostrarGuiaMetodologia, setMostrarGuiaMetodologia] = useState(false);
@@ -26,6 +27,19 @@ export default function TrilhasHub() {
                 Selecione sua linguagem de programação, assista a tutoriais, resolva desafios práticos com editor de código e suba de nível!
               </p>
             </div>
+            {perfil && (
+              <div className="heroi-badge-hub">
+                <span className="heroi-badge-avatar">🧙‍♂️</span>
+                <div>
+                  <div className="heroi-badge-nome">
+                    {perfil.nome} · <span>Nível {perfil.nivel || 1}</span>
+                  </div>
+                  <div className="heroi-badge-xp">
+                    ⭐ {perfil.xpTotal || 0} XP · 🔥 {perfil.streak || 0}d
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </header>
 
@@ -52,7 +66,7 @@ export default function TrilhasHub() {
               <div className="metodologia-card">
                 <span className="met-icon">📖</span>
                 <h3>1. Aulas Teóricas</h3>
-                <p>Conceitos objetivos, exemplos claros e quizzes de fixação imediatos.</p>
+                <p>Conceitos objetivos, exemplos claros e quizzes de fixação imediatos (+50 XP).</p>
               </div>
 
               <div className="metodologia-card">
@@ -70,7 +84,7 @@ export default function TrilhasHub() {
               <div className="metodologia-card">
                 <span className="met-icon">🎯</span>
                 <h3>4. Exercícios Extras</h3>
-                <p>Múltiplos exercícios opcionais por fase para treinar sem limites e acumular XP.</p>
+                <p>Múltiplos exercícios opcionais por fase para treinar sem limites e acumular XP no perfil.</p>
               </div>
 
               <div className="metodologia-card">
@@ -167,5 +181,13 @@ export default function TrilhasHub() {
         curso={modalCurso}
       />
     </main>
+  );
+}
+
+export default function TrilhasHub() {
+  return (
+    <RequireAuth>
+      {(perfil) => <TrilhasHubContent perfil={perfil} />}
+    </RequireAuth>
   );
 }

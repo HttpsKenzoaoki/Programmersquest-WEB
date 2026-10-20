@@ -14,6 +14,7 @@ export default function CourseHeader({
   moduloConcluido,
   onToggleConcluido,
   onAbrirModalAddVideo,
+  perfil,
 }) {
   const abaLabel = {
     introducao: '🧭 Apresentação da Trilha',
@@ -28,6 +29,10 @@ export default function CourseHeader({
       <div className="flex flex-wrap items-center justify-between gap-4">
         {/* Breadcrumb & Identificação */}
         <div className="flex items-center gap-2 text-xs text-slate-400">
+          <Link href="/dashboard" className="hover:text-white transition">
+            🏠 Dashboard
+          </Link>
+          <span>/</span>
           <Link href="/trilhas" className="hover:text-white transition">
             Trilhas
           </Link>
@@ -45,8 +50,16 @@ export default function CourseHeader({
           <span className="font-semibold text-purple-400">{abaLabel}</span>
         </div>
 
-        {/* Controles de Navegação Anterior / Próximo e Conclusão */}
+        {/* Status do Herói + Controles de Navegação */}
         <div className="flex items-center gap-2">
+          {perfil && (
+            <div className="hidden sm:flex items-center gap-2 rounded-xl border border-purple-500/30 bg-purple-950/30 px-3 py-1 text-[11px] font-semibold text-purple-200 mr-1">
+              <span>🧙‍♂️ Nível {perfil.nivel || 1}</span>
+              <span className="text-purple-400">·</span>
+              <span className="text-amber-300 font-bold">⭐ {perfil.xpTotal || 0} XP</span>
+            </div>
+          )}
+
           {modulo && abaAtiva !== 'introducao' && (
             <>
               <button

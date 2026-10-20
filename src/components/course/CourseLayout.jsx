@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback, useEffect } from 'react';
 import CourseSidebar from './CourseSidebar';
 import CourseHeader from './CourseHeader';
 import CourseIntroduction from './CourseIntroduction';
@@ -9,11 +9,14 @@ import VideoTutorialSection from './VideoTutorialSection';
 import ChallengeEditor from './ChallengeEditor';
 import OptionalExercisesList from './OptionalExercisesList';
 import AddVideoModal from './AddVideoModal';
+import { usePerfil } from '../../context/PerfilContext';
+import { listarProgresso, salvarProgressoAtividade } from '../../lib/api';
 
 const ABAS_SEQUENCIA = ['aula', 'video', 'desafio', 'opcionais'];
 
 export default function CourseLayout({ curso, initialModuloId, initialAba }) {
   const modulos = curso.modulos;
+  const { perfil, refreshPerfil } = usePerfil();
 
   const userVideosStorageKey = `pq_user_videos_${curso.id}`;
   const progressoStorageKey = `pq_progresso_curso_${curso.id}`;
@@ -25,8 +28,9 @@ export default function CourseLayout({ curso, initialModuloId, initialAba }) {
   const [abaAtiva, setAbaAtiva] = useState(initialAba || 'introducao');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [modalAddVideoAberto, setModalAddVideoAberto] = useState(false);
+  const [progressoBackend, setProgressoBackend] = useState([]);
 
-  // Vídeos personalizados do usuário (inicialização sob demanda sem efeito síncrono)
+  // Vídeos personalizados do usuário
   const [videosCustomizados, setVideosCustomizados] = useState(() => {
     if (typeof window !== 'undefined') {
       try {
@@ -38,7 +42,7 @@ export default function CourseLayout({ curso, initialModuloId, initialAba }) {
     return [];
   });
 
-  // Progresso do curso
+  // Progresso do curso (sincronizado entre localStorage e API Firestore)
   const [progresso, setProgresso] = useState(() => {
     if (typeof window !== 'undefined') {
       try {
@@ -49,6 +53,53 @@ export default function CourseLayout({ curso, initialModuloId, initialAba }) {
     }
     return {};
   });
+
+  useEffect(() => {
+    if (!perfil?.uid) return;
+    let ativo = true;
+    async function sincronizarDoBackend() {
+      try {
+        const lista = await listarProgresso(perfil.uid);
+        if (!ativo || !Array.isArray(lista)) return;
+        setProgressoBackend(lista);
+
+        const prefixoModulo = `trilha_${curso.id}_`;
+        const prefixoQuiz = `quiz_${curso.id}_`;
+
+        setProgresso((prev) => {
+          const combinado = { ...prev };
+          lista.forEach((p) => {
+            if (p.tarefaId?.startsWith(prefixoModulo) && p.status === 'concluida') {
+              const modId = p.tarefaId.slice(prefixoModulo.length);
+              combinado[modId] = {
+                ...(combinado[modId] || {}),
+                desafioConcluido: true,
+                xpGanho: p.xpGanho,
+                melhorNota: p.melhorNota,
+              };
+            }
+            if (p.tarefaId?.startsWith(prefixoQuiz) && p.status === 'concluida') {
+              const modId = p.tarefaId.slice(prefixoQuiz.length);
+              combinado[modId] = {
+                ...(combinado[modId] || {}),
+                quizConcluido: true,
+              };
+            }
+          });
+          if (typeof window !== 'undefined') {
+            localStorage.setItem(progressoStorageKey, JSON.stringify(combinado));
+          }
+          return combinado;
+        });
+      } catch {
+        // mantém cache local caso offline
+      }
+    }
+    sincronizarDoBackend();
+    return () => {
+      ativo = false;
+    };
+  }, [perfil?.uid, curso.id, progressoStorageKey]);
 
   // Contagem de vídeos do usuário por módulo para mostrar na sidebar
   const userVideosCountPorModulo = useMemo(() => {
@@ -80,15 +131,53 @@ export default function CourseLayout({ curso, initialModuloId, initialAba }) {
   const moduloAtual = modulos.find((m) => m.id === moduloAtivoId) || modulos[0];
   const moduloAtualIdx = modulos.findIndex((m) => m.id === moduloAtivoId);
 
-  // Marcar/Desmarcar módulo como concluído
-  const handleToggleModuloConcluido = () => {
+  // Marcar módulo como concluído no estado e no backend
+  const marcarModuloConcluido = useCallback(
+    async (modAlvo = moduloAtual) => {
+      if (!modAlvo) return;
+      const novoProgresso = {
+        ...progresso,
+        [modAlvo.id]: {
+          ...progresso[modAlvo.id],
+          desafioConcluido: true,
+        },
+      };
+      setProgresso(novoProgresso);
+      if (typeof window !== 'undefined') {
+        localStorage.setItem(progressoStorageKey, JSON.stringify(novoProgresso));
+      }
+
+      if (perfil?.uid) {
+        try {
+          await salvarProgressoAtividade({
+            alunoId: perfil.uid,
+            tarefaId: `trilha_${curso.id}_${modAlvo.id}`,
+            status: 'concluida',
+            melhorNota: 100,
+            xpGanho: modAlvo.desafio?.xp || modAlvo.xpModulo || 150,
+          });
+          await refreshPerfil();
+        } catch {
+          // salvo localmente
+        }
+      }
+    },
+    [moduloAtual, progresso, progressoStorageKey, perfil, curso.id, refreshPerfil]
+  );
+
+  // Marcar/Desmarcar módulo como concluído pelo botão do cabeçalho
+  const handleToggleModuloConcluido = async () => {
     if (!moduloAtual) return;
     const jaConcluido = !!progresso[moduloAtual.id]?.desafioConcluido;
+    if (!jaConcluido) {
+      await marcarModuloConcluido(moduloAtual);
+      return;
+    }
     const novoProgresso = {
       ...progresso,
       [moduloAtual.id]: {
         ...progresso[moduloAtual.id],
-        desafioConcluido: !jaConcluido,
+        desafioConcluido: false,
       },
     };
     setProgresso(novoProgresso);
@@ -177,6 +266,7 @@ export default function CourseLayout({ curso, initialModuloId, initialAba }) {
           moduloConcluido={!!progresso[moduloAtual?.id]?.desafioConcluido}
           onToggleConcluido={handleToggleModuloConcluido}
           onAbrirModalAddVideo={() => setModalAddVideoAberto(true)}
+          perfil={perfil}
         />
 
         <main className="flex-1 p-6 md:p-10 max-w-6xl w-full mx-auto">
@@ -192,13 +282,15 @@ export default function CourseLayout({ curso, initialModuloId, initialAba }) {
           {/* Aba: Aula Teórica */}
           {abaAtiva === 'aula' && moduloAtual && (
             <LessonViewer
+              key={moduloAtual.id}
+              curso={curso}
               modulo={moduloAtual}
               onIrParaVideo={() => setAbaAtiva('video')}
               onIrParaDesafio={() => setAbaAtiva('desafio')}
             />
           )}
 
-          {/* Aba: Vídeos Tutoriais (com criação de vídeos pelo usuário) */}
+          {/* Aba: Vídeos Tutoriais */}
           {abaAtiva === 'video' && moduloAtual && (
             <VideoTutorialSection
               modulo={moduloAtual}
@@ -212,10 +304,12 @@ export default function CourseLayout({ curso, initialModuloId, initialAba }) {
           {/* Aba: Desafio Prático Principal */}
           {abaAtiva === 'desafio' && moduloAtual && (
             <ChallengeEditor
+              key={moduloAtual.id}
               curso={curso}
               modulo={moduloAtual}
+              onConcluirDesafio={() => marcarModuloConcluido(moduloAtual)}
               onAvancar={() => {
-                handleToggleModuloConcluido();
+                marcarModuloConcluido(moduloAtual);
                 handleProximo();
               }}
               onVerExerciciosOpcionais={() => setAbaAtiva('opcionais')}
@@ -224,7 +318,12 @@ export default function CourseLayout({ curso, initialModuloId, initialAba }) {
 
           {/* Aba: Exercícios Opcionais */}
           {abaAtiva === 'opcionais' && moduloAtual && (
-            <OptionalExercisesList curso={curso} modulo={moduloAtual} />
+            <OptionalExercisesList
+              key={moduloAtual.id}
+              curso={curso}
+              modulo={moduloAtual}
+              progressoBackend={progressoBackend}
+            />
           )}
         </main>
       </div>

@@ -1,11 +1,15 @@
 "use client";
 
 import { useState } from 'react';
+import { usePerfil } from '../../context/PerfilContext';
+import { salvarProgressoAtividade } from '../../lib/api';
 
-export default function LessonViewer({ modulo, onIrParaVideo, onIrParaDesafio }) {
+export default function LessonViewer({ curso, modulo, onIrParaVideo, onIrParaDesafio }) {
   const { aula } = modulo;
+  const { perfil, refreshPerfil } = usePerfil();
   const [opcaoSelecionada, setOpcaoSelecionada] = useState(null);
   const [feedback, setFeedback] = useState(null);
+  const [xpSincronizado, setXpSincronizado] = useState(false);
 
   if (!aula) {
     return (
@@ -15,12 +19,28 @@ export default function LessonViewer({ modulo, onIrParaVideo, onIrParaDesafio })
     );
   }
 
-  const handleResponderQuiz = (opcao, idx) => {
+  const handleResponderQuiz = async (opcao, idx) => {
     setOpcaoSelecionada(idx);
     setFeedback({
       correta: opcao.correta,
       mensagem: opcao.feedback,
     });
+
+    if (opcao.correta && perfil?.uid && !xpSincronizado) {
+      try {
+        await salvarProgressoAtividade({
+          alunoId: perfil.uid,
+          tarefaId: `quiz_${curso?.id || 'trilha'}_${modulo.id}`,
+          status: 'concluida',
+          melhorNota: 100,
+          xpGanho: 50,
+        });
+        setXpSincronizado(true);
+        await refreshPerfil();
+      } catch {
+        // ignora se offline
+      }
+    }
   };
 
   return (
@@ -40,12 +60,10 @@ export default function LessonViewer({ modulo, onIrParaVideo, onIrParaDesafio })
 
       {/* Conteúdo da Aula */}
       <div className="rounded-2xl border border-white/10 bg-[#161725] p-6 md:p-8 space-y-6 text-slate-300 text-sm md:text-base leading-relaxed">
-        {/* Renderizador de parágrafos e blocos de código */}
         {aula.conteudo.split('\n\n').map((bloco, idx) => {
           const texto = bloco.trim();
           if (!texto) return null;
 
-          // Cabeçalhos markdown
           if (texto.startsWith('### ')) {
             return (
               <h3 key={idx} className="text-lg md:text-xl font-bold text-white pt-2 border-t border-white/5 first:border-0 first:pt-0">
@@ -58,7 +76,6 @@ export default function LessonViewer({ modulo, onIrParaVideo, onIrParaDesafio })
             return <hr key={idx} className="border-white/10 my-4" />;
           }
 
-          // Bloco de código
           if (texto.startsWith('```')) {
             const linhas = texto.split('\n');
             const codigo = linhas.slice(1, -1).join('\n');
@@ -69,7 +86,6 @@ export default function LessonViewer({ modulo, onIrParaVideo, onIrParaDesafio })
             );
           }
 
-          // Listas
           if (texto.startsWith('- ') || texto.startsWith('1. ')) {
             const itens = texto.split('\n');
             return (
@@ -83,7 +99,6 @@ export default function LessonViewer({ modulo, onIrParaVideo, onIrParaDesafio })
             );
           }
 
-          // Parágrafo comum
           return (
             <p key={idx} className="text-slate-300 leading-relaxed text-sm">
               {texto}
@@ -95,18 +110,25 @@ export default function LessonViewer({ modulo, onIrParaVideo, onIrParaDesafio })
       {/* Quiz de Fixação */}
       {aula.quiz && (
         <div className="rounded-2xl border border-indigo-500/30 bg-gradient-to-br from-indigo-950/20 via-[#151728] to-[#121320] p-6 md:p-8 space-y-5 shadow-xl">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-500/20 text-xl border border-indigo-500/30">
-              🎯
-            </span>
-            <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-400">
-                Quiz de Fixação
+          <div className="flex items-center justify-between gap-2.5 flex-wrap">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-500/20 text-xl border border-indigo-500/30">
+                🎯
               </span>
-              <h3 className="text-base md:text-lg font-bold text-white">
-                {aula.quiz.pergunta}
-              </h3>
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-400">
+                  Quiz de Fixação (+50 XP)
+                </span>
+                <h3 className="text-base md:text-lg font-bold text-white">
+                  {aula.quiz.pergunta}
+                </h3>
+              </div>
             </div>
+            {xpSincronizado && (
+              <span className="rounded-full bg-emerald-500/20 border border-emerald-500/40 px-3 py-1 text-xs font-bold text-emerald-300">
+                ✅ +50 XP Registrados no Perfil
+              </span>
+            )}
           </div>
 
           <div className="space-y-2.5">
