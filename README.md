@@ -1,4 +1,4 @@
-```
+
 # Programmer's Quest — Plataforma Educacional Gamificada
 
 ## 1. Identificação do Projeto
@@ -191,7 +191,7 @@ src/
     ├── api.js
     └── auth.js
 
-
+``
 
 ---
 
@@ -199,4 +199,4 @@ src/
 
 O **Programmer's Quest** propõe uma abordagem prática e motivadora para apoiar o ensino de lógica de programação na Etec Bento Quirino, combinando gamificação, desafios práticos e acompanhamento pedagógico para fortalecer o raciocínio lógico e a autonomia dos estudantes.
 
-```
+
